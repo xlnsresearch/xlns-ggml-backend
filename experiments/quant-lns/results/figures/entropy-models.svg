@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img">
+<title>Change in prediction entropy from the arithmetic, Q4_K_M</title><desc>mean entropy of the run minus F32 arithmetic on the same weights (nats)</desc>
+<style>svg{--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;--s6:#6250d6;--s7:#e34948}@media (prefers-color-scheme: dark){svg{--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#0ca30c;--s6:#9085e9;--s7:#e66767}}text{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;fill:var(--ink2);font-size:12px}.title{fill:var(--ink);font-size:15px;font-weight:600}.sub{fill:var(--ink2);font-size:12px}.tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink2);font-size:12px}.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}.ref{stroke:var(--muted);stroke-width:1}.l0{stroke:var(--s0);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f0{fill:var(--s0)}.l1{stroke:var(--s1);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f1{fill:var(--s1)}.l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f2{fill:var(--s2)}.l3{stroke:var(--s3);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f3{fill:var(--s3)}.l4{stroke:var(--s4);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f4{fill:var(--s4)}.l5{stroke:var(--s5);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f5{fill:var(--s5)}.l6{stroke:var(--s6);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f6{fill:var(--s6)}.l7{stroke:var(--s7);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f7{fill:var(--s7)}</style>
+<rect width="760" height="440" rx="8" style="fill:var(--surface)"/>
+<text class="title" x="76" y="28">Change in prediction entropy from the arithmetic, Q4_K_M</text>
+<text class="sub" x="76" y="48">mean entropy of the run minus F32 arithmetic on the same weights (nats)</text>
+<rect class="f0" x="76" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="94" y="72">Qwen2.5-0.5B</text>
+<rect class="f7" x="203" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="221" y="72">SmolLM2-135M</text>
+<line class="grid" x1="172.5" y1="92" x2="172.5" y2="384"/>
+<text class="tick" x="172.5" y="402" text-anchor="middle">0</text>
+<line class="grid" x1="279.3" y1="92" x2="279.3" y2="384"/>
+<text class="tick" x="279.3" y="402" text-anchor="middle">0.5</text>
+<line class="grid" x1="386.0" y1="92" x2="386.0" y2="384"/>
+<text class="tick" x="386.0" y="402" text-anchor="middle">1</text>
+<line class="grid" x1="492.7" y1="92" x2="492.7" y2="384"/>
+<text class="tick" x="492.7" y="402" text-anchor="middle">1.5</text>
+<line class="grid" x1="599.4" y1="92" x2="599.4" y2="384"/>
+<text class="tick" x="599.4" y="402" text-anchor="middle">2</text>
+<line class="grid" x1="706.1" y1="92" x2="706.1" y2="384"/>
+<text class="tick" x="706.1" y="402" text-anchor="middle">2.5</text>
+<text class="lab" x="441.0" y="428" text-anchor="middle">entropy change (nats)</text>
+<text class="lab" x="138" y="120.3" text-anchor="end">native</text>
+<path class="f0" d="M172.5,96.0 H172.5 Q173.5,96.0 173.5,97.0 V113.3 Q173.5,114.3 172.5,114.3 H172.5 Z"/>
+<path class="f7" d="M172.5,116.3 H172.5 Q173.1,116.3 173.1,116.9 V134.1 Q173.1,134.7 172.5,134.7 H172.5 Z"/>
+<text class="lab" x="138" y="169.0" text-anchor="end">base</text>
+<path class="f0" d="M172.5,144.7 H200.9 Q204.9,144.7 204.9,148.7 V159.0 Q204.9,163.0 200.9,163.0 H172.5 Z"/>
+<path class="f7" d="M172.5,165.0 H191.8 Q195.8,165.0 195.8,169.0 V179.3 Q195.8,183.3 191.8,183.3 H172.5 Z"/>
+<text class="lab" x="138" y="217.7" text-anchor="end">monte</text>
+<path class="f0" d="M172.5,193.3 H196.6 Q200.6,193.3 200.6,197.3 V207.7 Q200.6,211.7 196.6,211.7 H172.5 Z"/>
+<path class="f7" d="M172.5,213.7 H182.1 Q186.1,213.7 186.1,217.7 V228.0 Q186.1,232.0 182.1,232.0 H172.5 Z"/>
+<text class="lab" x="138" y="266.3" text-anchor="end">lpvip</text>
+<path class="f0" d="M172.5,242.0 H683.6 Q687.6,242.0 687.6,246.0 V256.3 Q687.6,260.3 683.6,260.3 H172.5 Z"/>
+<path class="f7" d="M172.5,262.3 H697.5 Q701.5,262.3 701.5,266.3 V276.7 Q701.5,280.7 697.5,280.7 H172.5 Z"/>
+<text class="lab" x="138" y="315.0" text-anchor="end">sum32</text>
+<path class="f0" d="M172.5,290.7 H188.3 Q192.3,290.7 192.3,294.7 V305.0 Q192.3,309.0 188.3,309.0 H172.5 Z"/>
+<path class="f7" d="M172.5,311.0 H183.9 Q187.9,311.0 187.9,315.0 V325.3 Q187.9,329.3 183.9,329.3 H172.5 Z"/>
+<text class="lab" x="138" y="363.7" text-anchor="end">xlns32</text>
+<path class="f0" d="M172.5,339.3 H173.0 Q172.5,339.3 172.5,339.8 V357.2 Q172.5,357.7 173.0,357.7 H172.5 Z"/>
+<path class="f7" d="M172.5,359.7 H172.1 Q172.6,359.7 172.6,360.2 V377.5 Q172.6,378.0 172.1,378.0 H172.5 Z"/>
+<line class="axis" x1="172.5" y1="92" x2="172.5" y2="384"/>
+<line class="ref" x1="172.5" y1="92" x2="172.5" y2="384"/>
+<text class="tick" x="176.5" y="86">0</text>
+</svg>

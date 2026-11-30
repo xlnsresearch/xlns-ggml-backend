@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" width="760" height="448" role="img">
+<title>Qwen2.5-0.5B: spread of the arithmetic error over positions (Q4_K_M)</title><desc>percentiles of the per-position KL(F32 on q || run), log scale; a long tail means rare bad tokens</desc>
+<style>svg{--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;--s6:#6250d6;--s7:#e34948}@media (prefers-color-scheme: dark){svg{--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#0ca30c;--s6:#9085e9;--s7:#e66767}}text{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;fill:var(--ink2);font-size:12px}.title{fill:var(--ink);font-size:15px;font-weight:600}.sub{fill:var(--ink2);font-size:12px}.tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink2);font-size:12px}.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}.ref{stroke:var(--muted);stroke-width:1}.l0{stroke:var(--s0);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f0{fill:var(--s0)}.l1{stroke:var(--s1);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f1{fill:var(--s1)}.l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f2{fill:var(--s2)}.l3{stroke:var(--s3);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f3{fill:var(--s3)}.l4{stroke:var(--s4);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f4{fill:var(--s4)}.l5{stroke:var(--s5);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f5{fill:var(--s5)}.l6{stroke:var(--s6);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f6{fill:var(--s6)}.l7{stroke:var(--s7);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f7{fill:var(--s7)}</style>
+<rect width="760" height="448" rx="8" style="fill:var(--surface)"/>
+<text class="title" x="76" y="28">Qwen2.5-0.5B: spread of the arithmetic error over positions (Q4_K_M)</text>
+<text class="sub" x="76" y="48">percentiles of the per-position KL(F32 on q || run), log scale; a long tail means rare bad tokens</text>
+<rect class="f0" x="76" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="94" y="72">p50</text>
+<rect class="f3" x="140" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="158" y="72">p90</text>
+<rect class="f6" x="204" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="222" y="72">p99</text>
+<rect class="f7" x="268" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="286" y="72">max</text>
+<line class="grid" x1="146.0" y1="92" x2="146.0" y2="392"/>
+<text class="tick" x="146.0" y="410" text-anchor="middle">1e-7</text>
+<line class="grid" x1="275.3" y1="92" x2="275.3" y2="392"/>
+<text class="tick" x="275.3" y="410" text-anchor="middle">1e-5</text>
+<line class="grid" x1="404.7" y1="92" x2="404.7" y2="392"/>
+<text class="tick" x="404.7" y="410" text-anchor="middle">1e-3</text>
+<line class="grid" x1="534.0" y1="92" x2="534.0" y2="392"/>
+<text class="tick" x="534.0" y="410" text-anchor="middle">0.1</text>
+<line class="grid" x1="663.3" y1="92" x2="663.3" y2="392"/>
+<text class="tick" x="663.3" y="410" text-anchor="middle">10</text>
+<text class="lab" x="441.0" y="436" text-anchor="middle">per-position KL</text>
+<text class="lab" x="138" y="121.0" text-anchor="end">native</text>
+<path class="f0" d="M146.0,96.0 H407.4 Q411.4,96.0 411.4,100.0 V100.5 Q411.4,104.5 407.4,104.5 H146.0 Z"/>
+<path class="f3" d="M146.0,106.5 H439.2 Q443.2,106.5 443.2,110.5 V111.0 Q443.2,115.0 439.2,115.0 H146.0 Z"/>
+<path class="f6" d="M146.0,117.0 H487.7 Q491.7,117.0 491.7,121.0 V121.5 Q491.7,125.5 487.7,125.5 H146.0 Z"/>
+<path class="f7" d="M146.0,127.5 H522.2 Q526.2,127.5 526.2,131.5 V132.0 Q526.2,136.0 522.2,136.0 H146.0 Z"/>
+<text class="lab" x="138" y="171.0" text-anchor="end">base</text>
+<path class="f0" d="M146.0,146.0 H550.7 Q554.7,146.0 554.7,150.0 V150.5 Q554.7,154.5 550.7,154.5 H146.0 Z"/>
+<path class="f3" d="M146.0,156.5 H589.1 Q593.1,156.5 593.1,160.5 V161.0 Q593.1,165.0 589.1,165.0 H146.0 Z"/>
+<path class="f6" d="M146.0,167.0 H643.1 Q647.1,167.0 647.1,171.0 V171.5 Q647.1,175.5 643.1,175.5 H146.0 Z"/>
+<path class="f7" d="M146.0,177.5 H658.1 Q662.1,177.5 662.1,181.5 V182.0 Q662.1,186.0 658.1,186.0 H146.0 Z"/>
+<text class="lab" x="138" y="221.0" text-anchor="end">monte</text>
+<path class="f0" d="M146.0,196.0 H537.9 Q541.9,196.0 541.9,200.0 V200.5 Q541.9,204.5 537.9,204.5 H146.0 Z"/>
+<path class="f3" d="M146.0,206.5 H565.9 Q569.9,206.5 569.9,210.5 V211.0 Q569.9,215.0 565.9,215.0 H146.0 Z"/>
+<path class="f6" d="M146.0,217.0 H659.3 Q663.3,217.0 663.3,221.0 V221.5 Q663.3,225.5 659.3,225.5 H146.0 Z"/>
+<path class="f7" d="M146.0,227.5 H666.8 Q670.8,227.5 670.8,231.5 V232.0 Q670.8,236.0 666.8,236.0 H146.0 Z"/>
+<text class="lab" x="138" y="271.0" text-anchor="end">lpvip</text>
+<path class="f0" d="M146.0,246.0 H640.8 Q644.8,246.0 644.8,250.0 V250.5 Q644.8,254.5 640.8,254.5 H146.0 Z"/>
+<path class="f3" d="M146.0,256.5 H658.1 Q662.1,256.5 662.1,260.5 V261.0 Q662.1,265.0 658.1,265.0 H146.0 Z"/>
+<path class="f6" d="M146.0,267.0 H671.2 Q675.2,267.0 675.2,271.0 V271.5 Q675.2,275.5 671.2,275.5 H146.0 Z"/>
+<path class="f7" d="M146.0,277.5 H674.5 Q678.5,277.5 678.5,281.5 V282.0 Q678.5,286.0 674.5,286.0 H146.0 Z"/>
+<text class="lab" x="138" y="321.0" text-anchor="end">sum32</text>
+<path class="f0" d="M146.0,296.0 H468.8 Q472.8,296.0 472.8,300.0 V300.5 Q472.8,304.5 468.8,304.5 H146.0 Z"/>
+<path class="f3" d="M146.0,306.5 H508.6 Q512.6,306.5 512.6,310.5 V311.0 Q512.6,315.0 508.6,315.0 H146.0 Z"/>
+<path class="f6" d="M146.0,317.0 H658.6 Q662.6,317.0 662.6,321.0 V321.5 Q662.6,325.5 658.6,325.5 H146.0 Z"/>
+<path class="f7" d="M146.0,327.5 H663.7 Q667.7,327.5 667.7,331.5 V332.0 Q667.7,336.0 663.7,336.0 H146.0 Z"/>
+<text class="lab" x="138" y="371.0" text-anchor="end">xlns32</text>
+<path class="f0" d="M146.0,346.0 H193.7 Q197.7,346.0 197.7,350.0 V350.5 Q197.7,354.5 193.7,354.5 H146.0 Z"/>
+<path class="f3" d="M146.0,356.5 H235.5 Q239.5,356.5 239.5,360.5 V361.0 Q239.5,365.0 235.5,365.0 H146.0 Z"/>
+<path class="f6" d="M146.0,367.0 H270.1 Q274.1,367.0 274.1,371.0 V371.5 Q274.1,375.5 270.1,375.5 H146.0 Z"/>
+<path class="f7" d="M146.0,377.5 H312.1 Q316.1,377.5 316.1,381.5 V382.0 Q316.1,386.0 312.1,386.0 H146.0 Z"/>
+<line class="axis" x1="146.0" y1="92" x2="146.0" y2="392"/>
+</svg>

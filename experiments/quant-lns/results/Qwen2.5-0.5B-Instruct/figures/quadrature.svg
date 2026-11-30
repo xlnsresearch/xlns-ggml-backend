@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img">
+<title>Qwen2.5-0.5B: total error against the quadrature prediction</title><desc>||total|| / sqrt(||quant||^2 + ||lns||^2) - 1 on centered logits, in %: 0 = independent</desc>
+<style>svg{--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;--s6:#6250d6;--s7:#e34948}@media (prefers-color-scheme: dark){svg{--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#0ca30c;--s6:#9085e9;--s7:#e66767}}text{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;fill:var(--ink2);font-size:12px}.title{fill:var(--ink);font-size:15px;font-weight:600}.sub{fill:var(--ink2);font-size:12px}.tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink2);font-size:12px}.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}.ref{stroke:var(--muted);stroke-width:1}.l0{stroke:var(--s0);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f0{fill:var(--s0)}.l1{stroke:var(--s1);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f1{fill:var(--s1)}.l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f2{fill:var(--s2)}.l3{stroke:var(--s3);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f3{fill:var(--s3)}.l4{stroke:var(--s4);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f4{fill:var(--s4)}.l5{stroke:var(--s5);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f5{fill:var(--s5)}.l6{stroke:var(--s6);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f6{fill:var(--s6)}.l7{stroke:var(--s7);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f7{fill:var(--s7)}</style>
+<rect width="760" height="440" rx="8" style="fill:var(--surface)"/>
+<text class="title" x="76" y="28">Qwen2.5-0.5B: total error against the quadrature prediction</text>
+<text class="sub" x="76" y="48">||total|| / sqrt(||quant||^2 + ||lns||^2) - 1 on centered logits, in %: 0 = independent</text>
+<rect class="f6" x="76" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="94" y="72">Q8_0</text>
+<rect class="f7" x="147" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="165" y="72">Q4_K_M</text>
+<line class="grid" x1="222.0" y1="92" x2="222.0" y2="384"/>
+<text class="tick" x="222.0" y="402" text-anchor="middle">-0.5</text>
+<line class="grid" x1="328.6" y1="92" x2="328.6" y2="384"/>
+<text class="tick" x="328.6" y="402" text-anchor="middle">0</text>
+<line class="grid" x1="435.3" y1="92" x2="435.3" y2="384"/>
+<text class="tick" x="435.3" y="402" text-anchor="middle">0.5</text>
+<line class="grid" x1="542.0" y1="92" x2="542.0" y2="384"/>
+<text class="tick" x="542.0" y="402" text-anchor="middle">1</text>
+<line class="grid" x1="648.7" y1="92" x2="648.7" y2="384"/>
+<text class="tick" x="648.7" y="402" text-anchor="middle">1.5</text>
+<text class="lab" x="441.0" y="428" text-anchor="middle">total error above the quadrature prediction (%)</text>
+<text class="lab" x="138" y="120.3" text-anchor="end">native</text>
+<path class="f6" d="M328.6,96.0 H697.5 Q701.5,96.0 701.5,100.0 V110.3 Q701.5,114.3 697.5,114.3 H328.6 Z"/>
+<path class="f7" d="M328.6,116.3 H445.3 Q449.3,116.3 449.3,120.3 V130.7 Q449.3,134.7 445.3,134.7 H328.6 Z"/>
+<text class="lab" x="138" y="169.0" text-anchor="end">base</text>
+<path class="f6" d="M328.6,144.7 H316.1 Q312.1,144.7 312.1,148.7 V159.0 Q312.1,163.0 316.1,163.0 H328.6 Z"/>
+<path class="f7" d="M328.6,165.0 H571.5 Q575.5,165.0 575.5,169.0 V179.3 Q575.5,183.3 571.5,183.3 H328.6 Z"/>
+<text class="lab" x="138" y="217.7" text-anchor="end">monte</text>
+<path class="f6" d="M328.6,193.3 H284.1 Q280.1,193.3 280.1,197.3 V207.7 Q280.1,211.7 284.1,211.7 H328.6 Z"/>
+<path class="f7" d="M328.6,213.7 H246.2 Q242.2,213.7 242.2,217.7 V228.0 Q242.2,232.0 246.2,232.0 H328.6 Z"/>
+<text class="lab" x="138" y="266.3" text-anchor="end">lpvip</text>
+<path class="f6" d="M328.6,242.0 H291.1 Q287.1,242.0 287.1,246.0 V256.3 Q287.1,260.3 291.1,260.3 H328.6 Z"/>
+<path class="f7" d="M328.6,262.3 H176.5 Q172.5,262.3 172.5,266.3 V276.7 Q172.5,280.7 176.5,280.7 H328.6 Z"/>
+<text class="lab" x="138" y="315.0" text-anchor="end">sum32</text>
+<path class="f6" d="M328.6,290.7 H290.6 Q286.6,290.7 286.6,294.7 V305.0 Q286.6,309.0 290.6,309.0 H328.6 Z"/>
+<path class="f7" d="M328.6,311.0 H328.6 Q332.4,311.0 332.4,314.8 V325.5 Q332.4,329.3 328.6,329.3 H328.6 Z"/>
+<text class="lab" x="138" y="363.7" text-anchor="end">xlns32</text>
+<path class="f6" d="M328.6,339.3 H348.5 Q352.5,339.3 352.5,343.3 V353.7 Q352.5,357.7 348.5,357.7 H328.6 Z"/>
+<path class="f7" d="M328.6,359.7 H328.6 Q329.9,359.7 329.9,360.9 V376.7 Q329.9,378.0 328.6,378.0 H328.6 Z"/>
+<line class="axis" x1="328.6" y1="92" x2="328.6" y2="384"/>
+<line class="ref" x1="328.6" y1="92" x2="328.6" y2="384"/>
+<text class="tick" x="332.6" y="86">0</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img">
+<title>Arithmetic error relative to Q4_K_M quantization error</title><desc>KL(F32 on Q4_K_M || run) / KL(truth || F32 on Q4_K_M), log scale</desc>
+<style>svg{--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;--s6:#6250d6;--s7:#e34948}@media (prefers-color-scheme: dark){svg{--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#0ca30c;--s6:#9085e9;--s7:#e66767}}text{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;fill:var(--ink2);font-size:12px}.title{fill:var(--ink);font-size:15px;font-weight:600}.sub{fill:var(--ink2);font-size:12px}.tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink2);font-size:12px}.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}.ref{stroke:var(--muted);stroke-width:1}.l0{stroke:var(--s0);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f0{fill:var(--s0)}.l1{stroke:var(--s1);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f1{fill:var(--s1)}.l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f2{fill:var(--s2)}.l3{stroke:var(--s3);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f3{fill:var(--s3)}.l4{stroke:var(--s4);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f4{fill:var(--s4)}.l5{stroke:var(--s5);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f5{fill:var(--s5)}.l6{stroke:var(--s6);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f6{fill:var(--s6)}.l7{stroke:var(--s7);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f7{fill:var(--s7)}</style>
+<rect width="760" height="440" rx="8" style="fill:var(--surface)"/>
+<text class="title" x="76" y="28">Arithmetic error relative to Q4_K_M quantization error</text>
+<text class="sub" x="76" y="48">KL(F32 on Q4_K_M || run) / KL(truth || F32 on Q4_K_M), log scale</text>
+<rect class="f0" x="76" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="94" y="72">Qwen2.5-0.5B</text>
+<rect class="f7" x="203" y="62" width="12" height="12" rx="3"/>
+<text class="lab" x="221" y="72">SmolLM2-135M</text>
+<line class="grid" x1="146.0" y1="92" x2="146.0" y2="384"/>
+<text class="tick" x="146.0" y="402" text-anchor="middle">1e-6</text>
+<line class="grid" x1="275.3" y1="92" x2="275.3" y2="384"/>
+<text class="tick" x="275.3" y="402" text-anchor="middle">1e-4</text>
+<line class="grid" x1="404.7" y1="92" x2="404.7" y2="384"/>
+<text class="tick" x="404.7" y="402" text-anchor="middle">0.01</text>
+<line class="grid" x1="534.0" y1="92" x2="534.0" y2="384"/>
+<text class="tick" x="534.0" y="402" text-anchor="middle">1</text>
+<line class="grid" x1="663.3" y1="92" x2="663.3" y2="384"/>
+<text class="tick" x="663.3" y="402" text-anchor="middle">100</text>
+<text class="lab" x="441.0" y="428" text-anchor="middle">arithmetic KL / quantization KL</text>
+<text class="lab" x="138" y="120.3" text-anchor="end">native</text>
+<path class="f0" d="M146.0,96.0 H460.2 Q464.2,96.0 464.2,100.0 V110.3 Q464.2,114.3 460.2,114.3 H146.0 Z"/>
+<path class="f7" d="M146.0,116.3 H460.8 Q464.8,116.3 464.8,120.3 V130.7 Q464.8,134.7 460.8,134.7 H146.0 Z"/>
+<text class="lab" x="138" y="169.0" text-anchor="end">base</text>
+<path class="f0" d="M146.0,144.7 H605.8 Q609.8,144.7 609.8,148.7 V159.0 Q609.8,163.0 605.8,163.0 H146.0 Z"/>
+<path class="f7" d="M146.0,165.0 H574.5 Q578.5,165.0 578.5,169.0 V179.3 Q578.5,183.3 574.5,183.3 H146.0 Z"/>
+<text class="lab" x="138" y="217.7" text-anchor="end">monte</text>
+<path class="f0" d="M146.0,193.3 H598.9 Q602.9,193.3 602.9,197.3 V207.7 Q602.9,211.7 598.9,211.7 H146.0 Z"/>
+<path class="f7" d="M146.0,213.7 H565.4 Q569.4,213.7 569.4,217.7 V228.0 Q569.4,232.0 565.4,232.0 H146.0 Z"/>
+<text class="lab" x="138" y="266.3" text-anchor="end">lpvip</text>
+<path class="f0" d="M146.0,242.0 H677.3 Q681.3,242.0 681.3,246.0 V256.3 Q681.3,260.3 677.3,260.3 H146.0 Z"/>
+<path class="f7" d="M146.0,262.3 H625.0 Q629.0,262.3 629.0,266.3 V276.7 Q629.0,280.7 625.0,280.7 H146.0 Z"/>
+<text class="lab" x="138" y="315.0" text-anchor="end">sum32</text>
+<path class="f0" d="M146.0,290.7 H580.8 Q584.8,290.7 584.8,294.7 V305.0 Q584.8,309.0 580.8,309.0 H146.0 Z"/>
+<path class="f7" d="M146.0,311.0 H528.3 Q532.3,311.0 532.3,315.0 V325.3 Q532.3,329.3 528.3,329.3 H146.0 Z"/>
+<text class="lab" x="138" y="363.7" text-anchor="end">xlns32</text>
+<path class="f0" d="M146.0,339.3 H247.9 Q251.9,339.3 251.9,343.3 V353.7 Q251.9,357.7 247.9,357.7 H146.0 Z"/>
+<path class="f7" d="M146.0,359.7 H204.1 Q208.1,359.7 208.1,363.7 V374.0 Q208.1,378.0 204.1,378.0 H146.0 Z"/>
+<line class="axis" x1="146.0" y1="92" x2="146.0" y2="384"/>
+<line class="ref" x1="534.0" y1="92" x2="534.0" y2="384"/>
+<text class="tick" x="538.0" y="86">1</text>
+</svg>
