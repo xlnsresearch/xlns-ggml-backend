@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" width="760" height="376" role="img">
+<title>The error stays flat along the text, except for Qwen with a 22-bit sum</title><desc>WikiText-2, mean of each 32 positions over the windows. Bands are 95% intervals.</desc>
+<style>svg{--surface:#ffffff;--ink:#191919;--ink2:#4d4d4d;--grid:#e6e6e6;--axis:#b8b8b8;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8a8a8a;--o1:#84b9f3;--o2:#519ced;--o3:#2370cd;--o4:#1757ac;--o5:#0e3d7e}@media (prefers-color-scheme: dark){svg{--surface:#191919;--ink:#efefef;--ink2:#b4b4b4;--grid:#333333;--axis:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8f8f8f;--o1:#9dc8f7;--o2:#6aabf1;--o3:#338ced;--o4:#2370cd;--o5:#1757ac}}text{font-family:"Liberation Sans", Arial, Helvetica, sans-serif;font-size:12px;fill:var(--ink2)}.t{font-size:15px;font-weight:700;fill:var(--ink)}.p{font-size:12.5px;font-weight:700;fill:var(--ink)}.v{fill:var(--ink)}</style>
+<rect width="760" height="376" fill="var(--surface)"/>
+<text class="t" x="16" y="26">The error stays flat along the text, except for Qwen with a 22-bit sum</text>
+<text x="16" y="48">WikiText-2, mean of each 32 positions over the windows. Bands are 95% intervals.</text>
+<line x1="16" y1="70" x2="38" y2="70" stroke="var(--o1)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="27" cy="70" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="44" y="74">16-bit LNS sum</text>
+<line x1="150.96" y1="70" x2="172.96" y2="70" stroke="var(--o3)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="161.96" cy="70" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="178.96" y="74">18-bit LNS sum</text>
+<line x1="285.92" y1="70" x2="307.92" y2="70" stroke="var(--o5)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="296.92" cy="70" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="313.92" y="74">22-bit LNS sum</text>
+<g transform="translate(0,86)">
+<text class="p" x="58" y="16">SmolLM2-135M</text>
+<line x1="58" y1="212.8" x2="364" y2="212.8" stroke="var(--grid)"/>
+<text x="50" y="216.8" text-anchor="end">10⁻³</text>
+<line x1="58" y1="153.2" x2="364" y2="153.2" stroke="var(--grid)"/>
+<text x="50" y="157.2" text-anchor="end">10⁻²</text>
+<line x1="58" y1="93.6" x2="364" y2="93.6" stroke="var(--grid)"/>
+<text x="50" y="97.6" text-anchor="end">10⁻¹</text>
+<line x1="58" y1="34.0" x2="364" y2="34.0" stroke="var(--grid)"/>
+<text x="50" y="38.0" text-anchor="end">1</text>
+<line x1="66.0" y1="244" x2="66.0" y2="248" stroke="var(--axis)"/>
+<text x="66.0" y="261" text-anchor="middle">0</text>
+<line x1="139.0" y1="244" x2="139.0" y2="248" stroke="var(--axis)"/>
+<text x="139.0" y="261" text-anchor="middle">128</text>
+<line x1="212.0" y1="244" x2="212.0" y2="248" stroke="var(--axis)"/>
+<text x="212.0" y="261" text-anchor="middle">256</text>
+<line x1="285.0" y1="244" x2="285.0" y2="248" stroke="var(--axis)"/>
+<text x="285.0" y="261" text-anchor="middle">384</text>
+<line x1="358.0" y1="244" x2="358.0" y2="248" stroke="var(--axis)"/>
+<text x="358.0" y="261" text-anchor="middle">512</text>
+<polygon points="75.1,72.6 93.4,76.8 111.6,79.5 129.9,77.8 148.1,81.3 166.4,80.3 184.6,78.2 202.9,79.0 221.1,77.9 239.4,78.3 257.6,80.1 275.9,81.4 294.1,80.4 312.4,80.9 330.6,81.0 348.9,81.4 348.9,86.4 330.6,87.2 312.4,84.6 294.1,84.8 275.9,85.2 257.6,84.1 239.4,84.3 221.1,85.1 202.9,83.6 184.6,83.9 166.4,83.5 148.1,85.4 129.9,83.7 111.6,83.8 93.4,81.3 75.1,77.5" fill="var(--o1)" fill-opacity="0.16"/>
+<polygon points="75.1,138.4 93.4,143.5 111.6,142.0 129.9,139.9 148.1,146.5 166.4,144.2 184.6,141.5 202.9,144.8 221.1,147.2 239.4,140.9 257.6,144.3 275.9,145.6 294.1,143.5 312.4,138.4 330.6,147.1 348.9,144.8 348.9,149.0 330.6,151.7 312.4,150.5 294.1,150.5 275.9,149.9 257.6,149.5 239.4,150.4 221.1,151.6 202.9,149.2 184.6,148.3 166.4,149.6 148.1,150.7 129.9,148.2 111.6,148.8 93.4,147.8 75.1,143.1" fill="var(--o3)" fill-opacity="0.16"/>
+<polygon points="75.1,193.7 93.4,207.1 111.6,204.6 129.9,207.2 148.1,209.4 166.4,206.8 184.6,206.8 202.9,210.4 221.1,213.6 239.4,211.8 257.6,212.2 275.9,210.3 294.1,208.2 312.4,201.8 330.6,211.6 348.9,211.1 348.9,216.4 330.6,216.4 312.4,213.3 294.1,214.9 275.9,214.9 257.6,215.8 239.4,216.1 221.1,217.8 202.9,215.1 184.6,214.0 166.4,213.4 148.1,214.5 129.9,213.9 111.6,212.8 93.4,211.3 75.1,199.5" fill="var(--o5)" fill-opacity="0.16"/>
+<line x1="58" y1="244" x2="364" y2="244" stroke="var(--axis)"/>
+<polyline points="75.1,75.1 93.4,79.0 111.6,81.8 129.9,80.9 148.1,83.4 166.4,81.9 184.6,81.1 202.9,81.2 221.1,81.5 239.4,81.2 257.6,82.0 275.9,83.2 294.1,82.5 312.4,82.7 330.6,84.3 348.9,83.9" fill="none" stroke="var(--o1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.1" cy="75.1" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="93.4" cy="79.0" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="111.6" cy="81.8" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="129.9" cy="80.9" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="148.1" cy="83.4" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="166.4" cy="81.9" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="184.6" cy="81.1" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="202.9" cy="81.2" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="221.1" cy="81.5" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="239.4" cy="81.2" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="257.6" cy="82.0" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="275.9" cy="83.2" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="294.1" cy="82.5" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="312.4" cy="82.7" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="330.6" cy="84.3" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="348.9" cy="83.9" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="75.1,140.7 93.4,145.5 111.6,145.6 129.9,144.4 148.1,148.6 166.4,146.8 184.6,145.1 202.9,147.0 221.1,149.3 239.4,145.8 257.6,147.0 275.9,147.7 294.1,147.2 312.4,145.1 330.6,149.3 348.9,146.9" fill="none" stroke="var(--o3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.1" cy="140.7" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="93.4" cy="145.5" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="111.6" cy="145.6" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="129.9" cy="144.4" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="148.1" cy="148.6" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="166.4" cy="146.8" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="184.6" cy="145.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="202.9" cy="147.0" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="221.1" cy="149.3" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="239.4" cy="145.8" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="257.6" cy="147.0" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="275.9" cy="147.7" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="294.1" cy="147.2" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="312.4" cy="145.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="330.6" cy="149.3" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="348.9" cy="146.9" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="75.1,196.6 93.4,209.1 111.6,208.8 129.9,210.8 148.1,211.9 166.4,210.2 184.6,210.5 202.9,212.7 221.1,215.6 239.4,213.9 257.6,214.0 275.9,212.5 294.1,211.6 312.4,207.9 330.6,214.0 348.9,213.8" fill="none" stroke="var(--o5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.1" cy="196.6" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="93.4" cy="209.1" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="111.6" cy="208.8" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="129.9" cy="210.8" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="148.1" cy="211.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="166.4" cy="210.2" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="184.6" cy="210.5" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="202.9" cy="212.7" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="221.1" cy="215.6" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="239.4" cy="213.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="257.6" cy="214.0" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="275.9" cy="212.5" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="294.1" cy="211.6" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="312.4" cy="207.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="330.6" cy="214.0" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="348.9" cy="213.8" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="211.0" y="280" text-anchor="middle">position in the window (tokens)</text>
+<text transform="translate(14,137.0) rotate(-90)" text-anchor="middle">KL from F32 (nats)</text>
+</g>
+<g transform="translate(380,86)">
+<text class="p" x="58" y="16">Qwen2.5-0.5B</text>
+<line x1="58" y1="212.8" x2="364" y2="212.8" stroke="var(--grid)"/>
+<text x="50" y="216.8" text-anchor="end">10⁻³</text>
+<line x1="58" y1="153.2" x2="364" y2="153.2" stroke="var(--grid)"/>
+<text x="50" y="157.2" text-anchor="end">10⁻²</text>
+<line x1="58" y1="93.6" x2="364" y2="93.6" stroke="var(--grid)"/>
+<text x="50" y="97.6" text-anchor="end">10⁻¹</text>
+<line x1="58" y1="34.0" x2="364" y2="34.0" stroke="var(--grid)"/>
+<text x="50" y="38.0" text-anchor="end">1</text>
+<line x1="66.0" y1="244" x2="66.0" y2="248" stroke="var(--axis)"/>
+<text x="66.0" y="261" text-anchor="middle">0</text>
+<line x1="139.0" y1="244" x2="139.0" y2="248" stroke="var(--axis)"/>
+<text x="139.0" y="261" text-anchor="middle">128</text>
+<line x1="212.0" y1="244" x2="212.0" y2="248" stroke="var(--axis)"/>
+<text x="212.0" y="261" text-anchor="middle">256</text>
+<line x1="285.0" y1="244" x2="285.0" y2="248" stroke="var(--axis)"/>
+<text x="285.0" y="261" text-anchor="middle">384</text>
+<line x1="358.0" y1="244" x2="358.0" y2="248" stroke="var(--axis)"/>
+<text x="358.0" y="261" text-anchor="middle">512</text>
+<polygon points="75.1,47.0 93.4,58.1 111.6,60.4 129.9,60.5 148.1,64.8 166.4,63.5 184.6,61.6 202.9,64.3 221.1,63.5 239.4,64.1 257.6,62.4 275.9,65.0 294.1,66.4 312.4,61.9 330.6,61.5 348.9,64.1 348.9,69.3 330.6,68.4 312.4,70.4 294.1,70.6 275.9,70.7 257.6,67.7 239.4,69.6 221.1,68.4 202.9,69.8 184.6,67.7 166.4,67.2 148.1,70.2 129.9,67.5 111.6,65.4 93.4,64.1 75.1,53.0" fill="var(--o1)" fill-opacity="0.16"/>
+<polygon points="75.1,80.5 93.4,111.8 111.6,103.8 129.9,113.2 148.1,114.3 166.4,113.9 184.6,110.4 202.9,113.6 221.1,111.1 239.4,112.5 257.6,111.4 275.9,113.9 294.1,112.7 312.4,104.5 330.6,108.4 348.9,111.0 348.9,117.1 330.6,116.2 312.4,118.1 294.1,118.0 275.9,119.8 257.6,116.9 239.4,117.5 221.1,118.0 202.9,120.5 184.6,119.2 166.4,118.5 148.1,119.2 129.9,119.4 111.6,115.8 93.4,118.0 75.1,88.9" fill="var(--o3)" fill-opacity="0.16"/>
+<polygon points="75.1,155.9 93.4,181.2 111.6,179.0 129.9,181.4 148.1,183.3 166.4,180.0 184.6,173.0 202.9,174.4 221.1,168.4 239.4,164.3 257.6,162.2 275.9,157.1 294.1,159.2 312.4,160.0 330.6,151.4 348.9,144.5 348.9,156.9 330.6,163.4 312.4,172.2 294.1,175.8 275.9,173.8 257.6,176.6 239.4,183.5 221.1,184.4 202.9,186.6 184.6,186.8 166.4,189.6 148.1,193.0 129.9,194.2 111.6,189.6 93.4,189.3 75.1,164.3" fill="var(--o5)" fill-opacity="0.16"/>
+<line x1="58" y1="244" x2="364" y2="244" stroke="var(--axis)"/>
+<polyline points="75.1,49.9 93.4,61.2 111.6,62.8 129.9,64.0 148.1,67.5 166.4,65.3 184.6,64.5 202.9,67.0 221.1,66.0 239.4,66.8 257.6,65.0 275.9,67.5 294.1,68.5 312.4,66.7 330.6,65.2 348.9,66.7" fill="none" stroke="var(--o1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.1" cy="49.9" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="93.4" cy="61.2" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="111.6" cy="62.8" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="129.9" cy="64.0" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="148.1" cy="67.5" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="166.4" cy="65.3" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="184.6" cy="64.5" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="202.9" cy="67.0" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="221.1" cy="66.0" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="239.4" cy="66.8" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="257.6" cy="65.0" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="275.9" cy="67.5" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="294.1" cy="68.5" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="312.4" cy="66.7" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="330.6" cy="65.2" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="348.9" cy="66.7" r="4.6" fill="var(--o1)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="75.1,84.5 93.4,114.8 111.6,110.1 129.9,116.2 148.1,116.7 166.4,116.3 184.6,114.9 202.9,117.1 221.1,114.4 239.4,114.9 257.6,114.1 275.9,116.8 294.1,115.3 312.4,112.1 330.6,112.1 348.9,114.0" fill="none" stroke="var(--o3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.1" cy="84.5" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="93.4" cy="114.8" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="111.6" cy="110.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="129.9" cy="116.2" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="148.1" cy="116.7" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="166.4" cy="116.3" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="184.6" cy="114.9" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="202.9" cy="117.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="221.1" cy="114.4" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="239.4" cy="114.9" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="257.6" cy="114.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="275.9" cy="116.8" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="294.1" cy="115.3" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="312.4" cy="112.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="330.6" cy="112.1" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="348.9" cy="114.0" r="4.6" fill="var(--o3)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="75.1,159.9 93.4,185.0 111.6,184.2 129.9,187.7 148.1,187.9 166.4,184.6 184.6,179.4 202.9,180.0 221.1,175.9 239.4,173.5 257.6,168.9 275.9,164.7 294.1,166.6 312.4,165.9 330.6,157.2 348.9,150.3" fill="none" stroke="var(--o5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.1" cy="159.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="93.4" cy="185.0" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="111.6" cy="184.2" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="129.9" cy="187.7" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="148.1" cy="187.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="166.4" cy="184.6" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="184.6" cy="179.4" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="202.9" cy="180.0" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="221.1" cy="175.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="239.4" cy="173.5" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="257.6" cy="168.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="275.9" cy="164.7" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="294.1" cy="166.6" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="312.4" cy="165.9" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="330.6" cy="157.2" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<circle cx="348.9" cy="150.3" r="4.6" fill="var(--o5)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="211.0" y="280" text-anchor="middle">position in the window (tokens)</text>
+<text transform="translate(14,137.0) rotate(-90)" text-anchor="middle">KL from F32 (nats)</text>
+</g>
+</svg>

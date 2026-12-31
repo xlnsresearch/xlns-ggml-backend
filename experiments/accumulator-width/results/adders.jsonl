@@ -1,0 +1,8 @@
+{"adder": "xlnscpp", "F": 9, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.3307, "same_bias_ulp": 0.069, "opposite_rms_ulp": 0.4121, "opposite_bias_ulp": 0.0737, "drift_ulp": -0.0424}
+{"adder": "xlnscpp", "F": 11, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.3354, "same_bias_ulp": 0.0457, "opposite_rms_ulp": 0.4207, "opposite_bias_ulp": 0.0556, "drift_ulp": -0.0357}
+{"adder": "xlnscpp", "F": 13, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.344, "same_bias_ulp": 0.0319, "opposite_rms_ulp": 0.4253, "opposite_bias_ulp": 0.0578, "drift_ulp": 0.0087}
+{"adder": "xlnscpp", "F": 15, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.3534, "same_bias_ulp": 0.0296, "opposite_rms_ulp": 0.4408, "opposite_bias_ulp": 0.0467, "drift_ulp": -0.0165}
+{"adder": "xlnscpp", "F": 23, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.5789, "same_bias_ulp": -0.4353, "opposite_rms_ulp": 1.3439, "opposite_bias_ulp": -1.2213, "drift_ulp": -0.9757}
+{"adder": "nearest", "F": 9, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.2313, "same_bias_ulp": -0.0243, "opposite_rms_ulp": 0.2312, "opposite_bias_ulp": 0.0246, "drift_ulp": 0.0001}
+{"adder": "nearest", "F": 11, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.2487, "same_bias_ulp": -0.0244, "opposite_rms_ulp": 0.2486, "opposite_bias_ulp": 0.0247, "drift_ulp": -0.0002}
+{"adder": "nearest", "F": 13, "additions": 4194304, "mismatches": 0, "same_rms_ulp": 0.2649, "same_bias_ulp": -0.024, "opposite_rms_ulp": 0.2646, "opposite_bias_ulp": 0.0246, "drift_ulp": 0.0}
