@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import runlib  # noqa: E402
-from figures import ML, PW, MR, Panel, decades, save  # noqa: E402
+from figures import Panel, decades, save, save_overview  # noqa: E402
 
 WIDTHS = [7, 9, 11, 13, 15, 23]
 RULE = [7, 9, 11, 13, 15]
@@ -96,19 +96,19 @@ def main_section(root, wiki):
         for m, runs in wiki.items():
             p = Panel(short(m), "accumulator width (bits)", "KL from F32 (nats)", (16, 32), (5e-4, 1), BITS, decades(-3, 0), ylog=True, height=height)
             p.rule(22, "22 bits", vertical=True, anchor="start")
-            for key, fs, color, mark in (("bf16-F{}", FLOATS, "orange", "square"), ("nearest/F{}", NEAREST, "aqua", "triangle"), ("rounded/F{}", WIDTHS, "blue", "circle")):
+            for key, fs, color, mark, dx in (("bf16-F{}", FLOATS, "orange", "square", 6), ("nearest/F{}", NEAREST, "aqua", "triangle", 0), ("rounded/F{}", WIDTHS, "blue", "circle", -6)):
                 est = [(f + 9, kl(runs[key.format(f)])) for f in fs]
-                p.line([(b, e[0]) for b, e in est], color)
+                p.line([(b, e[0]) for b, e in est], color, dx)
                 for b, e in est:
-                    p.interval(b, e[1], e[2], color)
-                    p.dot(b, e[0], color, mark)
+                    p.interval(b, e[1], e[2], color, dx)
+                    p.dot(b, e[0], color, mark, dx)
             panels.append(p)
         return panels
 
     legend = [("LNS, xlnscpp adder", "blue", "both"), ("LNS, exactly rounding adder", "aqua", "triangle"), ("bfloat16 values, float sum", "orange", "square")]
     drop = sorted(kl(runs["rounded/F7"])[0] / kl(runs["rounded/F13"])[0] for runs in wiki.values())
     save(root, "kl-by-width", make, legend, f"The error falls {drop[0]:.0f} to {drop[1]:.0f} times between a 16-bit and a 22-bit LNS sum, then stops falling",
-         "WikiText-2, 12,288 positions per model. The 95% intervals are no larger than the markers, or just visible behind them.")
+         "WikiText-2, 12,288 positions per model, with 95% intervals. The series are shifted sideways a little so that they do not overlap.")
     picture("kl-by-width", "KL from F32 against accumulator width for both models, LNS and bfloat16")
 
     order = [11, 13, 15, 23]
@@ -126,13 +126,13 @@ def main_section(root, wiki):
             panels.append(p)
         return panels
 
-    worst = ["%.1f%% and %.1f%%" % tuple(rise(runs[f"rounded/F{f}"])[0] for f in (7, 9)) for runs in wiki.values()]
+    off = [[rise(runs[k])[0] for runs in wiki.values() for k in keys] for keys in (("rounded/F7", "bf16-F7"), ("rounded/F9", "nearest/F9"))]
     save(root, "perplexity-by-width", make, [(a, c, {"both": "dot"}.get(k, k + "-only")) for a, c, k in legend],
          "Which widths keep the perplexity within 1% of F32",
-         "WikiText-2, 95% intervals. Off the scale at 16 and 18 bits (LNS): " + ", ".join(f"{short(m)} {v}" for m, v in zip(wiki, worst)) + ".")
+         "WikiText-2, 95% intervals. Above 1% and not shown: " + " and ".join(f"{b} bits ({min(v):.1f} to {max(v):.1f}%)" for b, v in zip((16, 18), off)) + ".")
     picture("perplexity-by-width", "Perplexity above F32 with 95% intervals against accumulator width")
 
-    for label, key, fs in (("xlnscpp's adder", "rounded/F{}", WIDTHS), ("the exactly rounding adder", "nearest/F{}", NEAREST), ("bfloat16", "bf16-F{}", FLOATS)):
+    for label, key, fs in (("xlnscpp's adder", "rounded/F{}", WIDTHS), ("the exactly rounding adder", "nearest/F{}", NEAREST), ("bfloat16 (18 bits was not run)", "bf16-F{}", FLOATS)):
         good = [f for f in fs if all(rise(runs[key.format(f)])[2] < 1 for runs in wiki.values())]
         w(f"- Narrowest width tested whose perplexity interval stays below 1% on both models, with {label}: **{good[0] + 9} bits**.")
     w("")
@@ -383,14 +383,6 @@ def cost_section():
     w("")
 
 
-def quant_kl(name):
-    base = name.rsplit("-Q4_K_M", 1)[0]
-    for r in runlib.load_jsonl(os.path.join(HERE, "..", "quant-lns", "results", base, "runs.jsonl")):
-        if r["quant"] == "Q4_K_M":
-            return r["kl_quant"]
-    return None
-
-
 def prompt_section(models):
     first = [next(iter(runs.values())) for runs in models.values()]
     w("## 7. Short prompts, every configuration\n")
@@ -407,10 +399,6 @@ def prompt_section(models):
                 cells += [f"{r['kl']:.4f}", f"{100 * r['top1']:.1f}%", f"{r['ppl']:.3f} ({100 * (r['ppl'] / r['ppl_ref'] - 1):+.2f}%)"]
             w(f"| {label} | " + " | ".join(cells) + " |")
         w("")
-    header("", [short(n) for n in models])
-    w("| KL of Q4_K_M quantization alone, same prompts (quant-lns) | " + " | ".join(f"{quant_kl(n):.4f}" for n in models) + " |")
-    w("| that KL / KL with a 22-bit sum | " + " | ".join(f"{quant_kl(n) / r['rounded/F13']['kl']:.0f}x" for n, r in models.items()) + " |")
-    w("\nThe quant-lns models were quantized from F16 there, so their Q4_K_M weights are not byte-identical to the ones used here.\n")
 
 
 def check_section(root):
@@ -435,7 +423,9 @@ def main():
     w("Every value, product and other operation is xlns16 (F = 7). Only the running sum inside each reduction "
       "(mat-mul dot products, the softmax sum, the RMS-norm sum of squares) uses F fraction bits, so its width is F + 9 bits. "
       "16 bits is the backend's `base` mode, 32 bits is `sum32`. Unless noted, the float to xlns16 conversion rounds to nearest.\n")
-    w("Every figure is also in `figures/paper/` as a vector PDF without a title, side by side for `\\textwidth` and stacked (`-column`) for `\\columnwidth`.\n")
+    save_overview(root, [7, 11, 13, 23], "Only the running sum changes width", "A mat-mul dot product, step by step. The softmax and RMS-norm sums use the same accumulator.")
+    picture("overview", "The steps of one reduction and the bit fields of the running sum")
+    w("Every figure is also in `figures/paper/` as a vector PDF without a title for `\\textwidth`, and all but this one stacked (`-column`) for `\\columnwidth`.\n")
     main_section(root, wiki)
     rule_section(root)
     ops_section(root, wiki)

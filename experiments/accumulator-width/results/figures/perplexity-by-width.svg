@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" width="760" height="376" role="img">
-<title>Which widths keep the perplexity within 1% of F32</title><desc>WikiText-2, 95% intervals. Off the scale at 16 and 18 bits (LNS): SmolLM2-135M 18.9% and 1.6%, Qwen2.5-0.5B 35.9% and 5.2%.</desc>
+<title>Which widths keep the perplexity within 1% of F32</title><desc>WikiText-2, 95% intervals. Above 1% and not shown: 16 bits (18.9 to 37.0%) and 18 bits (1.2 to 5.2%).</desc>
 <style>svg{--surface:#ffffff;--ink:#191919;--ink2:#4d4d4d;--grid:#e6e6e6;--axis:#b8b8b8;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8a8a8a;--o1:#84b9f3;--o2:#519ced;--o3:#2370cd;--o4:#1757ac;--o5:#0e3d7e}@media (prefers-color-scheme: dark){svg{--surface:#191919;--ink:#efefef;--ink2:#b4b4b4;--grid:#333333;--axis:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8f8f8f;--o1:#9dc8f7;--o2:#6aabf1;--o3:#338ced;--o4:#2370cd;--o5:#1757ac}}text{font-family:"Liberation Sans", Arial, Helvetica, sans-serif;font-size:12px;fill:var(--ink2)}.t{font-size:15px;font-weight:700;fill:var(--ink)}.p{font-size:12.5px;font-weight:700;fill:var(--ink)}.v{fill:var(--ink)}</style>
 <rect width="760" height="376" fill="var(--surface)"/>
 <text class="t" x="16" y="26">Which widths keep the perplexity within 1% of F32</text>
-<text x="16" y="48">WikiText-2, 95% intervals. Off the scale at 16 and 18 bits (LNS): SmolLM2-135M 18.9% and 1.6%, Qwen2.5-0.5B 35.9% and 5.2%.</text>
+<text x="16" y="48">WikiText-2, 95% intervals. Above 1% and not shown: 16 bits (18.9 to 37.0%) and 18 bits (1.2 to 5.2%).</text>
 <circle cx="27" cy="70" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
 <text x="44" y="74">LNS, xlnscpp adder</text>
 <path d="M185.0,64.4l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>

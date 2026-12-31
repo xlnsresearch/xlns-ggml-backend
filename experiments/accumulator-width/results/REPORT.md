@@ -2,7 +2,9 @@
 
 Every value, product and other operation is xlns16 (F = 7). Only the running sum inside each reduction (mat-mul dot products, the softmax sum, the RMS-norm sum of squares) uses F fraction bits, so its width is F + 9 bits. 16 bits is the backend's `base` mode, 32 bits is `sum32`. Unless noted, the float to xlns16 conversion rounds to nearest.
 
-Every figure is also in `figures/paper/` as a vector PDF without a title, side by side for `\textwidth` and stacked (`-column`) for `\columnwidth`.
+![The steps of one reduction and the bit fields of the running sum](figures/overview.svg)
+
+Every figure is also in `figures/paper/` as a vector PDF without a title for `\textwidth`, and all but this one stacked (`-column`) for `\columnwidth`.
 
 ## 1. How wide must the sum be?
 
@@ -14,7 +16,7 @@ WikiText-2, 24 windows of 512 tokens spread evenly over the test set: 12288 posi
 
 - Narrowest width tested whose perplexity interval stays below 1% on both models, with xlnscpp's adder: **22 bits**.
 - Narrowest width tested whose perplexity interval stays below 1% on both models, with the exactly rounding adder: **20 bits**.
-- Narrowest width tested whose perplexity interval stays below 1% on both models, with bfloat16: **20 bits**.
+- Narrowest width tested whose perplexity interval stays below 1% on both models, with bfloat16 (18 bits was not run): **20 bits**.
 
 ### SmolLM2-135M (F32 perplexity 21.57)
 
@@ -226,13 +228,6 @@ Reference: stock llama.cpp in F32 on the CPU with the same Q4_K_M weights, dequa
 | F = 15 (24 bits) | 0.0521 | 87.5% | 8.759 (+3.86%) | 0.1665 | 92.6% | 6.516 (+11.48%) |
 | F = 23 (32 bits) | 0.0524 | 87.9% | 8.782 (+4.13%) | 0.1665 | 91.7% | 6.531 (+11.74%) |
 | F = 7, RMS norm alone at F = 23 | 0.1399 | 81.9% | 9.464 (+12.22%) | 0.2811 | 76.6% | 6.987 (+19.54%) |
-
-|  | SmolLM2-135M | Qwen2.5-0.5B |
-|---|---|---|
-| KL of Q4_K_M quantization alone, same prompts (quant-lns) | 0.0554 | 0.0282 |
-| that KL / KL with a 22-bit sum | 39x | 12x |
-
-The quant-lns models were quantized from F16 there, so their Q4_K_M weights are not byte-identical to the ones used here.
 
 ## 8. Checks
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img">
+<title>Only the running sum changes width</title><desc>A mat-mul dot product, step by step. The softmax and RMS-norm sums use the same accumulator.</desc>
+<style>svg{--surface:#ffffff;--ink:#191919;--ink2:#4d4d4d;--grid:#e6e6e6;--axis:#b8b8b8;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8a8a8a;--o1:#84b9f3;--o2:#519ced;--o3:#2370cd;--o4:#1757ac;--o5:#0e3d7e}@media (prefers-color-scheme: dark){svg{--surface:#191919;--ink:#efefef;--ink2:#b4b4b4;--grid:#333333;--axis:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8f8f8f;--o1:#9dc8f7;--o2:#6aabf1;--o3:#338ced;--o4:#2370cd;--o5:#1757ac}}text{font-family:"Liberation Sans", Arial, Helvetica, sans-serif;font-size:12px;fill:var(--ink2)}.t{font-size:15px;font-weight:700;fill:var(--ink)}.p{font-size:12.5px;font-weight:700;fill:var(--ink)}.v{fill:var(--ink)}</style>
+<rect width="760" height="286" fill="var(--surface)"/>
+<text class="t" x="16" y="26">Only the running sum changes width</text>
+<text x="16" y="48">A mat-mul dot product, step by step. The softmax and RMS-norm sums use the same accumulator.</text>
+<rect x="16" y="66" width="108" height="66" rx="6" fill="none" fill-opacity="1" stroke="var(--axis)" stroke-width="1"/>
+<text class="p" x="70.0" y="87" text-anchor="middle">F32 tensor</text>
+<text class="" x="70.0" y="104" text-anchor="middle">from ggml</text>
+<text class="" x="70.0" y="121" text-anchor="middle"></text>
+<rect x="140" y="66" width="108" height="66" rx="6" fill="none" fill-opacity="1" stroke="var(--axis)" stroke-width="1"/>
+<text class="p" x="194.0" y="87" text-anchor="middle">convert</text>
+<text class="" x="194.0" y="104" text-anchor="middle">by table</text>
+<text class="" x="194.0" y="121" text-anchor="middle">xlns16</text>
+<path d="M126,99h11m-4,-4l4,4l-4,4" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
+<rect x="264" y="66" width="108" height="66" rx="6" fill="none" fill-opacity="1" stroke="var(--axis)" stroke-width="1"/>
+<text class="p" x="318.0" y="87" text-anchor="middle">multiply</text>
+<text class="" x="318.0" y="104" text-anchor="middle">exact in LNS</text>
+<text class="" x="318.0" y="121" text-anchor="middle">xlns16</text>
+<path d="M250,99h11m-4,-4l4,4l-4,4" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
+<rect x="388" y="66" width="108" height="66" rx="6" fill="var(--blue)" fill-opacity="0.14" stroke="var(--blue)" stroke-width="2"/>
+<text class="p" x="442.0" y="87" text-anchor="middle">running sum</text>
+<text class="" x="442.0" y="104" text-anchor="middle">F = 7 to 23</text>
+<text class="" x="442.0" y="121" text-anchor="middle">16 to 32 bits</text>
+<path d="M374,99h11m-4,-4l4,4l-4,4" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
+<rect x="512" y="66" width="108" height="66" rx="6" fill="none" fill-opacity="1" stroke="var(--axis)" stroke-width="1"/>
+<text class="p" x="566.0" y="87" text-anchor="middle">round once</text>
+<text class="" x="566.0" y="104" text-anchor="middle">back to F = 7</text>
+<text class="" x="566.0" y="121" text-anchor="middle">xlns16</text>
+<path d="M498,99h11m-4,-4l4,4l-4,4" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
+<rect x="636" y="66" width="108" height="66" rx="6" fill="none" fill-opacity="1" stroke="var(--axis)" stroke-width="1"/>
+<text class="p" x="690.0" y="87" text-anchor="middle">F32 tensor</text>
+<text class="" x="690.0" y="104" text-anchor="middle">to ggml</text>
+<text class="" x="690.0" y="121" text-anchor="middle"></text>
+<path d="M622,99h11m-4,-4l4,4l-4,4" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
+<text class="p" x="16" y="158">Four of the six formats tried for the running sum</text>
+<text x="16" y="185">16 bits, F = 7</text>
+<rect x="136.0" y="170" width="16.4" height="22" rx="2" fill="var(--grid)"/>
+<text x="144.2" y="185" text-anchor="middle" style="fill:var(--ink)">±</text>
+<rect x="154.4" y="170" width="145.2" height="22" rx="2" fill="var(--grid)"/>
+<text x="227.0" y="185" text-anchor="middle" style="fill:var(--ink)">8 integer bits</text>
+<rect x="301.6" y="170" width="126.8" height="22" rx="2" fill="var(--blue)"/>
+<text x="365.0" y="185" text-anchor="middle" style="fill:#ffffff">7 fraction bits</text>
+<text x="16" y="212">20 bits, F = 11</text>
+<rect x="136.0" y="197" width="16.4" height="22" rx="2" fill="var(--grid)"/>
+<text x="144.2" y="212" text-anchor="middle" style="fill:var(--ink)">±</text>
+<rect x="154.4" y="197" width="145.2" height="22" rx="2" fill="var(--grid)"/>
+<text x="227.0" y="212" text-anchor="middle" style="fill:var(--ink)">8 integer bits</text>
+<rect x="301.6" y="197" width="200.4" height="22" rx="2" fill="var(--blue)"/>
+<text x="401.8" y="212" text-anchor="middle" style="fill:#ffffff">11 fraction bits</text>
+<text x="16" y="239">22 bits, F = 13</text>
+<rect x="136.0" y="224" width="16.4" height="22" rx="2" fill="var(--grid)"/>
+<text x="144.2" y="239" text-anchor="middle" style="fill:var(--ink)">±</text>
+<rect x="154.4" y="224" width="145.2" height="22" rx="2" fill="var(--grid)"/>
+<text x="227.0" y="239" text-anchor="middle" style="fill:var(--ink)">8 integer bits</text>
+<rect x="301.6" y="224" width="237.2" height="22" rx="2" fill="var(--blue)"/>
+<text x="420.2" y="239" text-anchor="middle" style="fill:#ffffff">13 fraction bits</text>
+<text x="16" y="266">32 bits, F = 23</text>
+<rect x="136.0" y="251" width="16.4" height="22" rx="2" fill="var(--grid)"/>
+<text x="144.2" y="266" text-anchor="middle" style="fill:var(--ink)">±</text>
+<rect x="154.4" y="251" width="145.2" height="22" rx="2" fill="var(--grid)"/>
+<text x="227.0" y="266" text-anchor="middle" style="fill:var(--ink)">8 integer bits</text>
+<rect x="301.6" y="251" width="421.2" height="22" rx="2" fill="var(--blue)"/>
+<text x="512.2" y="266" text-anchor="middle" style="fill:#ffffff">23 fraction bits</text>
+</svg>

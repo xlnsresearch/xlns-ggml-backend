@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" width="760" height="376" role="img">
-<title>The error falls 61 to 146 times between a 16-bit and a 22-bit LNS sum, then stops falling</title><desc>WikiText-2, 12,288 positions per model. The 95% intervals are no larger than the markers, or just visible behind them.</desc>
+<title>The error falls 61 to 146 times between a 16-bit and a 22-bit LNS sum, then stops falling</title><desc>WikiText-2, 12,288 positions per model, with 95% intervals. The series are shifted sideways a little so that they do not overlap.</desc>
 <style>svg{--surface:#ffffff;--ink:#191919;--ink2:#4d4d4d;--grid:#e6e6e6;--axis:#b8b8b8;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8a8a8a;--o1:#84b9f3;--o2:#519ced;--o3:#2370cd;--o4:#1757ac;--o5:#0e3d7e}@media (prefers-color-scheme: dark){svg{--surface:#191919;--ink:#efefef;--ink2:#b4b4b4;--grid:#333333;--axis:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8f8f8f;--o1:#9dc8f7;--o2:#6aabf1;--o3:#338ced;--o4:#2370cd;--o5:#1757ac}}text{font-family:"Liberation Sans", Arial, Helvetica, sans-serif;font-size:12px;fill:var(--ink2)}.t{font-size:15px;font-weight:700;fill:var(--ink)}.p{font-size:12.5px;font-weight:700;fill:var(--ink)}.v{fill:var(--ink)}</style>
 <rect width="760" height="376" fill="var(--surface)"/>
 <text class="t" x="16" y="26">The error falls 61 to 146 times between a 16-bit and a 22-bit LNS sum, then stops falling</text>
-<text x="16" y="48">WikiText-2, 12,288 positions per model. The 95% intervals are no larger than the markers, or just visible behind them.</text>
+<text x="16" y="48">WikiText-2, 12,288 positions per model, with 95% intervals. The series are shifted sideways a little so that they do not overlap.</text>
 <line x1="16" y1="70" x2="38" y2="70" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
 <circle cx="27" cy="70" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
 <text x="44" y="74">LNS, xlnscpp adder</text>
@@ -37,15 +37,15 @@
 <text x="358.0" y="261" text-anchor="middle">32</text>
 <line x1="175.5" y1="34" x2="175.5" y2="244" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>
 <line x1="58" y1="244" x2="364" y2="244" stroke="var(--axis)"/>
-<polyline points="66.0,81.9 139.0,209.3 175.5,217.3 358.0,217.8" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M66.0,82.7V81.2M62.0,82.7h8M62.0,81.2h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="61.8" y="77.7" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M139.0,210.0V208.6M135.0,210.0h8M135.0,208.6h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="134.8" y="205.1" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M175.5,218.0V216.8M171.5,218.0h8M171.5,216.8h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="171.3" y="213.1" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M358.0,218.7V217.1M354.0,218.7h8M354.0,217.1h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="353.8" y="213.6" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="72.0,81.9 145.0,209.3 181.5,217.3 364.0,217.8" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.0,82.7V81.2M68.0,82.7h8M68.0,81.2h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="67.8" y="77.7" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M145.0,210.0V208.6M141.0,210.0h8M141.0,208.6h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="140.8" y="205.1" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M181.5,218.0V216.8M177.5,218.0h8M177.5,216.8h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="177.3" y="213.1" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M364.0,218.7V217.1M360.0,218.7h8M360.0,217.1h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="359.8" y="213.6" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
 <polyline points="102.5,161.7 139.0,212.6 175.5,222.8" fill="none" stroke="var(--aqua)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M102.5,162.6V160.9M98.5,162.6h8M98.5,160.9h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
 <path d="M102.5,156.1l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
@@ -53,19 +53,19 @@
 <path d="M139.0,207.0l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
 <path d="M175.5,223.5V222.0M171.5,223.5h8M171.5,222.0h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
 <path d="M175.5,217.2l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
-<polyline points="66.0,84.7 102.5,153.8 139.0,209.0 175.5,222.3 212.0,223.9 358.0,223.8" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M66.0,85.4V84.0M62.0,85.4h8M62.0,84.0h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="66.0" cy="84.7" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M102.5,154.9V152.7M98.5,154.9h8M98.5,152.7h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="102.5" cy="153.8" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M139.0,209.9V208.1M135.0,209.9h8M135.0,208.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="139.0" cy="209.0" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M175.5,223.2V221.4M171.5,223.2h8M171.5,221.4h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="175.5" cy="222.3" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M212.0,224.6V223.2M208.0,224.6h8M208.0,223.2h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="212.0" cy="223.9" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M358.0,224.6V223.0M354.0,224.6h8M354.0,223.0h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="358.0" cy="223.8" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="60.0,84.7 96.5,153.8 133.0,209.0 169.5,222.3 206.0,223.9 352.0,223.8" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60.0,85.4V84.0M56.0,85.4h8M56.0,84.0h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="60.0" cy="84.7" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M96.5,154.9V152.7M92.5,154.9h8M92.5,152.7h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="96.5" cy="153.8" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M133.0,209.9V208.1M129.0,209.9h8M129.0,208.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="133.0" cy="209.0" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M169.5,223.2V221.4M165.5,223.2h8M165.5,221.4h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="169.5" cy="222.3" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M206.0,224.6V223.2M202.0,224.6h8M202.0,223.2h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="206.0" cy="223.9" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M352.0,224.6V223.0M348.0,224.6h8M348.0,223.0h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="352.0" cy="223.8" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
 <text x="181.5" y="46" text-anchor="start">22 bits</text>
 <text x="211.0" y="280" text-anchor="middle">accumulator width (bits)</text>
 <text transform="translate(14,137.0) rotate(-90)" text-anchor="middle">KL from F32 (nats)</text>
@@ -94,15 +94,15 @@
 <text x="358.0" y="261" text-anchor="middle">32</text>
 <line x1="175.5" y1="34" x2="175.5" y2="244" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>
 <line x1="58" y1="244" x2="364" y2="244" stroke="var(--axis)"/>
-<polyline points="66.0,65.8 139.0,187.5 175.5,193.7 358.0,193.1" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M66.0,67.0V64.6M62.0,67.0h8M62.0,64.6h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="61.8" y="61.6" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M139.0,190.0V185.1M135.0,190.0h8M135.0,185.1h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="134.8" y="183.3" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M175.5,196.5V191.2M171.5,196.5h8M171.5,191.2h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="171.3" y="189.5" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M358.0,195.9V190.3M354.0,195.9h8M354.0,190.3h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
-<rect x="353.8" y="188.9" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="72.0,65.8 145.0,187.5 181.5,193.7 364.0,193.1" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72.0,67.0V64.6M68.0,67.0h8M68.0,64.6h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="67.8" y="61.6" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M145.0,190.0V185.1M141.0,190.0h8M141.0,185.1h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="140.8" y="183.3" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M181.5,196.5V191.2M177.5,196.5h8M177.5,191.2h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="177.3" y="189.5" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M364.0,195.9V190.3M360.0,195.9h8M360.0,190.3h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="359.8" y="188.9" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
 <polyline points="102.5,134.7 139.0,175.9 175.5,180.1" fill="none" stroke="var(--aqua)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M102.5,136.7V132.9M98.5,136.7h8M98.5,132.9h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
 <path d="M102.5,129.1l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
@@ -110,19 +110,19 @@
 <path d="M139.0,170.3l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
 <path d="M175.5,183.9V176.5M171.5,183.9h8M171.5,176.5h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
 <path d="M175.5,174.5l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
-<polyline points="66.0,66.3 102.5,116.5 139.0,169.1 175.5,179.8 212.0,180.9 358.0,179.2" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M66.0,67.4V65.1M62.0,67.4h8M62.0,65.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="66.0" cy="66.3" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M102.5,118.0V115.1M98.5,118.0h8M98.5,115.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="102.5" cy="116.5" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M139.0,171.7V166.4M135.0,171.7h8M135.0,166.4h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="139.0" cy="169.1" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M175.5,183.4V176.5M171.5,183.4h8M171.5,176.5h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="175.5" cy="179.8" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M212.0,185.1V176.6M208.0,185.1h8M208.0,176.6h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="212.0" cy="180.9" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
-<path d="M358.0,183.1V175.4M354.0,183.1h8M354.0,175.4h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
-<circle cx="358.0" cy="179.2" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<polyline points="60.0,66.3 96.5,116.5 133.0,169.1 169.5,179.8 206.0,180.9 352.0,179.2" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60.0,67.4V65.1M56.0,67.4h8M56.0,65.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="60.0" cy="66.3" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M96.5,118.0V115.1M92.5,118.0h8M92.5,115.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="96.5" cy="116.5" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M133.0,171.7V166.4M129.0,171.7h8M129.0,166.4h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="133.0" cy="169.1" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M169.5,183.4V176.5M165.5,183.4h8M165.5,176.5h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="169.5" cy="179.8" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M206.0,185.1V176.6M202.0,185.1h8M202.0,176.6h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="206.0" cy="180.9" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M352.0,183.1V175.4M348.0,183.1h8M348.0,175.4h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="352.0" cy="179.2" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
 <text x="181.5" y="46" text-anchor="start">22 bits</text>
 <text x="211.0" y="280" text-anchor="middle">accumulator width (bits)</text>
 <text transform="translate(14,137.0) rotate(-90)" text-anchor="middle">KL from F32 (nats)</text>

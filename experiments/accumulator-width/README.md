@@ -7,6 +7,8 @@ expensive in hardware. xlnscpp also ships xlns32 with F = 9, 11, 13 and 15
 
 Results: [results/REPORT.md](results/REPORT.md)
 
+![The steps of one reduction and the bit fields of the running sum](results/figures/overview.svg)
+
 ## Method
 
 - **What changes.** Only the accumulator of the reductions: the mat-mul dot
@@ -106,22 +108,28 @@ Brackets are 95% intervals.
 | bfloat16, F = 13 (22 bits) | 0.0013 | +0.11% [0.00, 0.23] | 0.0031 | +0.20% [0.02, 0.39] |
 | bfloat16, F = 23 (32 bits) | 0.0013 | +0.11% [-0.00, 0.21] | 0.0032 | +0.44% [0.26, 0.62] |
 
+![Perplexity above F32 with 95% intervals against accumulator width](results/figures/perplexity-by-width.svg)
+
 1. With the adder of xlnscpp, 22 bits are enough on these two models. It is the
    narrowest width tested whose perplexity interval stays below 1% on both.
    Against 32 bits its KL is 6% higher on SmolLM2 and not measurably different
    on Qwen.
-2. A better adder saves 2 bits. With exact rounding, 20 bits already stay below
-   1% on both, although the KL is still a little above that of 32 bits. At 22
-   bits the two adders give the same result.
+2. A better adder saves 2 bits by that measure. With exact rounding, 20 bits
+   already stay below 1% on both, although the KL is still a little above that
+   of 32 bits. With the adder of xlnscpp 20 bits just miss it on Qwen (the
+   interval ends at 1.08%). At 22 bits the two adders give the same result.
 3. The reason is a drift in the wider adders of xlnscpp. Their errors for
    same-sign and opposite-sign additions do not cancel once the sum is much
    larger than the term, so a long mixed-sign sum moves away slowly. At 4096
    terms the 18-bit sum is off by 7.8%, no better than 16 bits (7.1%), against
    1.75% with exact rounding.
+
+![Relative error of mixed-sign sums against length for the two adders](results/figures/adder-bias.svg)
+
 4. The narrow sum is the problem, not LNS. bfloat16 with a 16-bit sum loses
-   about as much as xlns16, and it also needs 20 bits to stay below 1%. With a
-   wide sum neither format wins on both models: the KL of xlns16 is lower on
-   SmolLM2 and about 1.6 times higher on Qwen.
+   about as much as xlns16, and with 20 bits it is below 1% too (18 bits was
+   not run for bfloat16). With a wide sum neither format wins on both models:
+   the KL of xlns16 is lower on SmolLM2 and about 1.6 times higher on Qwen.
 5. The length rule explains the loss of positive sums. It depends only on
    K / K_s with K_s = 2^(F+1) / ln 2, and the backend follows it to within 3.5
    points. The longest sum in these models has 4864 terms. All positive, it
@@ -130,17 +138,16 @@ Brackets are 95% intervals.
    61% (SmolLM2) and 66% (Qwen) of the KL, only RMS norm 52% and 51%. Either
    one alone leaves the perplexity 7% to 17% above F32. Widening only softmax
    does not help.
+
+![KL when only one kind of reduction gets a wide accumulator](results/figures/which-sum.svg)
+
 7. The conversion has to be fixed too. With the truncating table a 22-bit sum
    still leaves the perplexity 4.6% (SmolLM2) and 3.8% (Qwen) above F32.
-8. Qwen's error at 22 bits grows 2.8 times from the start to the end of the
+8. Qwen's error at 22 bits grows 2.8 times from tokens 32-127 to 384-511 of the
    512-token window. The exact adder shows the same growth and SmolLM2 shows
    none. The cause was not tested.
 9. The adder tables of xlnscpp take 33 Kbit at 22 bits and 479 Kbit at 32. This
    is only a proxy for the hardware cost.
-
-On the short prompts the KL at F = 13 is 39 and 12 times smaller than that of
-Q4_K_M quantization. Qwen's KL at F = 13 is twice as large on WikiText-2, and
-quantization was not measured there, so its ratio should not be carried over.
 
 Two small models and windows of 512 tokens. Larger hidden sizes have longer
 sums, and the length rule says they may need more bits.
