@@ -11,6 +11,8 @@
 #include <thread>
 #include <vector>
 
+static const int POSITION_BINS = 16, DECADES = 9, PER_DECADE = 4;
+
 struct score {
     double kl = 0, nll_run = 0, nll_ref = 0;
     int top1 = 0;
@@ -116,6 +118,15 @@ int main(int argc, char ** argv) {
         }
         for (auto & t : pool) t.join();
         score s;
+        std::vector<double> by_position(POSITION_BINS), hits(POSITION_BINS);
+        std::vector<int> spread(DECADES * PER_DECADE);
+        for (int i = 0; i < window; i++) {
+            const int b = i * POSITION_BINS / window;
+            by_position[b] += scores[i].kl * POSITION_BINS / window;
+            hits[b] += (double) scores[i].top1 * POSITION_BINS / window;
+            const int d = (int) std::floor((std::log10(std::max(scores[i].kl, 1e-12)) + 7) * PER_DECADE);
+            spread[std::min(std::max(d, 0), DECADES * PER_DECADE - 1)]++;
+        }
         for (const score & x : scores) {
             s.kl += x.kl;
             s.nll_run += x.nll_run;
@@ -123,8 +134,15 @@ int main(int argc, char ** argv) {
             s.top1 += x.top1;
         }
         if (!std::isfinite(s.kl) || !std::isfinite(s.nll_run)) { std::fprintf(stderr, "non-finite logits\n"); return 7; }
-        std::fprintf(out, "{\"window\":%d,\"positions\":%d,\"kl\":%.9g,\"top1\":%.9g,\"nll\":%.9g,\"nll_ref\":%.9g}\n", w, window,
+        std::fprintf(out, "{\"window\":%d,\"positions\":%d,\"kl\":%.9g,\"top1\":%.9g,\"nll\":%.9g,\"nll_ref\":%.9g", w, window,
                      s.kl / window, (double) s.top1 / window, s.nll_run / (window - 1), s.nll_ref / (window - 1));
+        std::fprintf(out, ",\"kl_by_position\":[");
+        for (int b = 0; b < POSITION_BINS; b++) std::fprintf(out, "%s%.5g", b ? "," : "", by_position[b]);
+        std::fprintf(out, "],\"top1_by_position\":[");
+        for (int b = 0; b < POSITION_BINS; b++) std::fprintf(out, "%s%.5g", b ? "," : "", hits[b]);
+        std::fprintf(out, "],\"kl_spread\":[");
+        for (size_t b = 0; b < spread.size(); b++) std::fprintf(out, "%s%d", b ? "," : "", spread[b]);
+        std::fprintf(out, "]}\n");
     }
     llama_batch_free(batch);
     if (std::fclose(logits) != 0 || std::fclose(out) != 0) { std::fprintf(stderr, "write failed\n"); return 6; }

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" width="760" height="376" role="img">
+<title>Which widths keep the perplexity within 1% of F32</title><desc>WikiText-2, 95% intervals. Off the scale at 16 and 18 bits (LNS): SmolLM2-135M 18.9% and 1.6%, Qwen2.5-0.5B 35.9% and 5.2%.</desc>
+<style>svg{--surface:#ffffff;--ink:#191919;--ink2:#4d4d4d;--grid:#e6e6e6;--axis:#b8b8b8;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8a8a8a;--o1:#84b9f3;--o2:#519ced;--o3:#2370cd;--o4:#1757ac;--o5:#0e3d7e}@media (prefers-color-scheme: dark){svg{--surface:#191919;--ink:#efefef;--ink2:#b4b4b4;--grid:#333333;--axis:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8f8f8f;--o1:#9dc8f7;--o2:#6aabf1;--o3:#338ced;--o4:#2370cd;--o5:#1757ac}}text{font-family:"Liberation Sans", Arial, Helvetica, sans-serif;font-size:12px;fill:var(--ink2)}.t{font-size:15px;font-weight:700;fill:var(--ink)}.p{font-size:12.5px;font-weight:700;fill:var(--ink)}.v{fill:var(--ink)}</style>
+<rect width="760" height="376" fill="var(--surface)"/>
+<text class="t" x="16" y="26">Which widths keep the perplexity within 1% of F32</text>
+<text x="16" y="48">WikiText-2, 95% intervals. Off the scale at 16 and 18 bits (LNS): SmolLM2-135M 18.9% and 1.6%, Qwen2.5-0.5B 35.9% and 5.2%.</text>
+<circle cx="27" cy="70" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="44" y="74">LNS, xlnscpp adder</text>
+<path d="M185.0,64.4l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="202.0" y="74">LNS, exactly rounding adder</text>
+<rect x="391.4" y="65.8" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="412.56" y="74">bfloat16 values, float sum</text>
+<g transform="translate(0,86)">
+<text class="p" x="58" y="16">SmolLM2-135M</text>
+<line x1="58" y1="216.0" x2="364" y2="216.0" stroke="var(--grid)"/>
+<text x="50" y="220.0" text-anchor="end">0</text>
+<line x1="58" y1="181.0" x2="364" y2="181.0" stroke="var(--grid)"/>
+<text x="50" y="185.0" text-anchor="end">0.25</text>
+<line x1="58" y1="146.0" x2="364" y2="146.0" stroke="var(--grid)"/>
+<text x="50" y="150.0" text-anchor="end">0.5</text>
+<line x1="58" y1="111.0" x2="364" y2="111.0" stroke="var(--grid)"/>
+<text x="50" y="115.0" text-anchor="end">0.75</text>
+<line x1="58" y1="76.0" x2="364" y2="76.0" stroke="var(--grid)"/>
+<text x="50" y="80.0" text-anchor="end">1</text>
+<line x1="96.7" y1="244" x2="96.7" y2="248" stroke="var(--axis)"/>
+<text x="96.7" y="261" text-anchor="middle">20</text>
+<line x1="173.6" y1="244" x2="173.6" y2="248" stroke="var(--axis)"/>
+<text x="173.6" y="261" text-anchor="middle">22</text>
+<line x1="250.4" y1="244" x2="250.4" y2="248" stroke="var(--axis)"/>
+<text x="250.4" y="261" text-anchor="middle">24</text>
+<line x1="327.3" y1="244" x2="327.3" y2="248" stroke="var(--axis)"/>
+<text x="327.3" y="261" text-anchor="middle">32</text>
+<line x1="58" y1="76.0" x2="364" y2="76.0" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="58" y1="244" x2="364" y2="244" stroke="var(--axis)"/>
+<path d="M85.7,191.5V163.2M81.7,191.5h8M81.7,163.2h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="85.7" cy="177.7" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M162.6,208.8V183.1M158.6,208.8h8M158.6,183.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="162.6" cy="196.4" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M239.4,198.5V179.6M235.4,198.5h8M235.4,179.6h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="239.4" cy="189.2" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M316.3,218.8V195.3M312.3,218.8h8M312.3,195.3h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="316.3" cy="207.1" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M96.7,201.0V178.7M92.7,201.0h8M92.7,178.7h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
+<path d="M96.7,184.6l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M173.6,200.6V180.0M169.6,200.6h8M169.6,180.0h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
+<path d="M173.6,184.3l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M107.7,228.6V189.2M103.7,228.6h8M103.7,189.2h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="103.5" y="204.9" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M184.6,215.6V183.9M180.6,215.6h8M180.6,183.9h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="180.4" y="195.7" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M338.3,216.2V185.9M334.3,216.2h8M334.3,185.9h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="334.1" y="196.4" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="362" y="70.0" text-anchor="end">1%</text>
+<text x="211.0" y="280" text-anchor="middle">accumulator width (bits)</text>
+<text transform="translate(14,137.0) rotate(-90)" text-anchor="middle">perplexity above F32 (%)</text>
+</g>
+<g transform="translate(380,86)">
+<text class="p" x="58" y="16">Qwen2.5-0.5B</text>
+<line x1="58" y1="216.0" x2="364" y2="216.0" stroke="var(--grid)"/>
+<text x="50" y="220.0" text-anchor="end">0</text>
+<line x1="58" y1="181.0" x2="364" y2="181.0" stroke="var(--grid)"/>
+<text x="50" y="185.0" text-anchor="end">0.25</text>
+<line x1="58" y1="146.0" x2="364" y2="146.0" stroke="var(--grid)"/>
+<text x="50" y="150.0" text-anchor="end">0.5</text>
+<line x1="58" y1="111.0" x2="364" y2="111.0" stroke="var(--grid)"/>
+<text x="50" y="115.0" text-anchor="end">0.75</text>
+<line x1="58" y1="76.0" x2="364" y2="76.0" stroke="var(--grid)"/>
+<text x="50" y="80.0" text-anchor="end">1</text>
+<line x1="96.7" y1="244" x2="96.7" y2="248" stroke="var(--axis)"/>
+<text x="96.7" y="261" text-anchor="middle">20</text>
+<line x1="173.6" y1="244" x2="173.6" y2="248" stroke="var(--axis)"/>
+<text x="173.6" y="261" text-anchor="middle">22</text>
+<line x1="250.4" y1="244" x2="250.4" y2="248" stroke="var(--axis)"/>
+<text x="250.4" y="261" text-anchor="middle">24</text>
+<line x1="327.3" y1="244" x2="327.3" y2="248" stroke="var(--axis)"/>
+<text x="327.3" y="261" text-anchor="middle">32</text>
+<line x1="58" y1="76.0" x2="364" y2="76.0" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="58" y1="244" x2="364" y2="244" stroke="var(--axis)"/>
+<path d="M85.7,148.9V64.1M81.7,148.9h8M81.7,64.1h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="85.7" cy="108.0" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M162.6,180.8V109.5M158.6,180.8h8M158.6,109.5h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="162.6" cy="144.3" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M239.4,165.4V108.0M235.4,165.4h8M235.4,108.0h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="239.4" cy="137.7" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M316.3,185.1V121.3M312.3,185.1h8M312.3,121.3h8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<circle cx="316.3" cy="153.5" r="4.6" fill="var(--blue)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M96.7,179.9V101.3M92.7,179.9h8M92.7,101.3h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
+<path d="M96.7,134.5l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M173.6,172.1V114.6M169.6,172.1h8M169.6,114.6h8" fill="none" stroke="var(--aqua)" stroke-width="1.5"/>
+<path d="M173.6,137.8l5.4,9.6h-10.8z" fill="var(--aqua)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M107.7,211.2V152.5M103.7,211.2h8M103.7,152.5h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="103.5" y="178.8" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M184.6,212.6V161.8M180.6,212.6h8M180.6,161.8h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="180.4" y="184.5" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<path d="M338.3,180.1V129.0M334.3,180.1h8M334.3,129.0h8" fill="none" stroke="var(--orange)" stroke-width="1.5"/>
+<rect x="334.1" y="150.3" width="8.4" height="8.4" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>
+<text x="362" y="70.0" text-anchor="end">1%</text>
+<text x="211.0" y="280" text-anchor="middle">accumulator width (bits)</text>
+<text transform="translate(14,137.0) rotate(-90)" text-anchor="middle">perplexity above F32 (%)</text>
+</g>
+</svg>

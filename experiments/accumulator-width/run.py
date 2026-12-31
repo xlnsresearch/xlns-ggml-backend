@@ -24,11 +24,13 @@ KERNEL = os.path.join(LLAMA, "ggml", "src", "ggml-lnscuda", "lns-cuda-xlns16.cu"
 TREE = os.path.join(WORK, "tree")
 TABLES = ["truncated", "rounded"]
 WIDE = [9, 11, 13, 15, 23]
+NEAREST = [9, 11, 13]
 FLOATS = {"f32": (32, 23), "bf16-F7": (16, 7), "bf16-F11": (16, 11), "bf16-F13": (16, 13), "bf16-F23": (16, 23)}
 WIKITEXT = os.environ.get("WIKITEXT_ZIP", os.path.join(REPO, "build", "models", "wikitext-2-raw-v1.zip"))
 WINDOW = 512
 WINDOWS = 24
 BLOCK = 4
+REDUCTIONS = ["MUL_MAT", "SOFT_MAX", "RMS_NORM"]
 JOBS = os.environ.get("JOBS", "4")
 KERNEL_JOBS = os.environ.get("KERNEL_JOBS", "3")
 ENV_KEYS = ("LNS_ENABLE_OPS", "LNS_DISABLE_OPS", "LNS16_SUM_POLICY", "GGML_LNS_BACKEND", "LD_LIBRARY_PATH")
@@ -39,6 +41,9 @@ EDITS = [
     ("((xlns32) t) << 16)", "((xlns32) t) << (ACC_F - 7))"),
     ("(xlns32) 0x7FFF8000u", "(xlns32) (xlns32_logmask + 1u - (1u << (ACC_F - 8)))"),
     ("(s >> 16) | xlns16_logmask", "(s >> (ACC_F - 7)) | xlns16_logmask"),
+    ('#include "xlns32d.cu"', '#include "xlns32d.cu"\n#ifdef ACC_NEAREST\n#include "nearest-add.h"\n#define ACC_ADD nearest_add\n'
+     '#else\n#define ACC_ADD xlns32d_add\n#endif'),
+    ("return xlns32d_add(a, ", "return ACC_ADD(a, "),
     ("(s + 0x8000u) >> 16", "(s + (1u << (ACC_F - 8))) >> (ACC_F - 7)"),
 ]
 
@@ -53,6 +58,10 @@ def lib_dir(table, f):
 
 def float_dir(name):
     return os.path.join(snapshot("rounded"), f"bin-{name}")
+
+
+def nearest_dir(f):
+    return os.path.join(snapshot("rounded"), f"bin-F{f}-nearest")
 
 
 def xlnscpp_dir(table):
@@ -136,15 +145,14 @@ def build_variants():
         base = lib_dir(table, 7)
         lib = os.path.basename(soname_file(base, "libggml-lnscuda.so"))
         others = [p for p in sorted(glob.glob(os.path.join(obj, "*.o"))) if not p.endswith("lns-cuda-xlns16.cu.o")]
-        for f in WIDE:
-            d = lib_dir(table, f)
+        for f, d, extra in [(f, lib_dir(table, f), "") for f in WIDE] + [(f, nearest_dir(f), " -DACC_NEAREST") for f in NEAREST if table == "rounded"]:
             acc = os.path.join(d, "accumulator.o")
             so = os.path.join(d, lib)
-            acc_flags = f"-DACC_F={f} '-DACC_HDR=\"xlns32F{f}.h\"'"
+            acc_flags = f"-DACC_F={f} '-DACC_HDR=\"xlns32F{f}.h\"' -I{HERE}{extra}"
             if not os.path.exists(d):
                 shutil.copytree(base, d, symlinks=True)
                 os.remove(so)
-            rules.append(f"{acc}: {kernel}\n\tnvcc -forward-unknown-to-host-compiler -ccbin={ccbin} {flag(table, 'CUDA_DEFINES')} "
+            rules.append(f"{acc}: {kernel} {os.path.join(HERE, 'nearest-add.h')}\n\tnvcc -forward-unknown-to-host-compiler -ccbin={ccbin} {flag(table, 'CUDA_DEFINES')} "
                          f"-DGGML_LNS16_SUM_SUM32 -Dxlns32_alt {acc_flags} -I{os.path.dirname(KERNEL)} "
                          f"--options-file {os.path.join(obj, 'includes_CUDA.rsp')} {flag(table, 'CUDA_FLAGS')} -x cu -c {kernel} -o $@.tmp\n"
                          f"\tmv $@.tmp $@\n")
@@ -171,10 +179,10 @@ def build_variants():
                      f"{os.path.join(d, 'libggml-lns.so')} {os.path.join(d, 'libggml-base.so')}\n\tmv $@.tmp $@\n")
         targets.append(so)
     check_src = os.path.join(HERE, "adder-check.cu")
-    for f in WIDE:
-        exe = os.path.join(WORK, f"adder-check-F{f}")
-        rules.append(f"{exe}: {check_src}\n\tnvcc -ccbin={ccbin} -O2 -w -std=c++14 -DACC_F={f} '-DACC_HDR=\"xlns32F{f}.h\"' "
-                     f"-I{XLNSCPP} -I{XLNSCUDA} {check_src} -o $@.tmp\n\tmv $@.tmp $@\n")
+    for f, suffix, extra in [(f, "", "") for f in WIDE] + [(f, "-nearest", " -DACC_NEAREST") for f in NEAREST]:
+        exe = os.path.join(WORK, f"adder-check-F{f}{suffix}")
+        rules.append(f"{exe}: {check_src} {os.path.join(HERE, 'nearest-add.h')}\n\tnvcc -ccbin={ccbin} -O2 -w -std=c++14 -DACC_F={f} '-DACC_HDR=\"xlns32F{f}.h\"' "
+                     f"-I{HERE}{extra} -I{XLNSCPP} -I{XLNSCUDA} {check_src} -o $@.tmp\n\tmv $@.tmp $@\n")
         targets.append(exe)
     makefile = os.path.join(WORK, "variants.mk")
     with open(makefile, "w") as fh:
@@ -182,6 +190,7 @@ def build_variants():
     print("==> building the accumulator widths", flush=True)
     runlib.run(["make", "-f", makefile, "-j", KERNEL_JOBS, "all"], check=True)
     built = {f"{table}/F{f}": lib_dir(table, f) for table in TABLES for f in [7] + WIDE}
+    built.update({f"nearest/F{f}": nearest_dir(f) for f in NEAREST})
     built.update({name: float_dir(name) for name in FLOATS})
     digests = {}
     for name, d in built.items():
@@ -194,12 +203,13 @@ def build_variants():
 
 def check_adders(path):
     rows = []
-    for f in WIDE:
-        p = runlib.run([os.path.join(WORK, f"adder-check-F{f}")])
+    for name in [f"F{f}" for f in WIDE] + [f"F{f}-nearest" for f in NEAREST]:
+        p = runlib.run([os.path.join(WORK, f"adder-check-{name}")])
         if p.returncode != 0:
-            raise SystemExit(f"adder F={f}: CPU and GPU disagree or the check failed\n{p.stdout}{p.stderr}")
+            raise SystemExit(f"adder {name}: a wrong result or the check failed\n{p.stdout}{p.stderr}")
         rows.append(json.loads(p.stdout))
-    print(f"  adders: CPU and GPU agree on {rows[0]['additions']} additions for F = {', '.join(map(str, WIDE))}", flush=True)
+    print(f"  adders: CPU and GPU agree on {rows[0]['additions']} additions for F = {', '.join(map(str, WIDE))}; "
+          f"the nearest adder is never off by more than half a unit for F = {', '.join(map(str, NEAREST))}", flush=True)
     with open(path + ".tmp", "w") as fh:
         fh.write("".join(json.dumps(r) + "\n" for r in rows))
     runlib.publish(path + ".tmp", path)
@@ -210,6 +220,30 @@ def build_probes():
     for name, src in (("probe", os.path.join(OPS, "logit-probe.cpp")), ("window-probe", os.path.join(HERE, "window-probe.cpp"))):
         runlib.run(["g++", "-O2", "-std=c++17", "-pthread", "-I", os.path.join(LLAMA, "include"), "-I", os.path.join(LLAMA, "ggml", "include"),
                     src, "-o", os.path.join(WORK, name), "-L", lib, "-lllama", "-lggml", "-lggml-base"], check=True)
+
+
+def measured_sums(path):
+    done = {(r["id"], r["dist"]) for r in runlib.load_jsonl(path)}
+    variants = [(f"lns-F{f}", lib_dir("rounded", f)) for f in [7] + WIDE] + [(name, float_dir(name)) for name in ("bf16-F7", "bf16-F13")]
+    variants += [(f"nearest-F{f}", nearest_dir(f)) for f in NEAREST]
+    todo = [(rid, lib, dist) for rid, lib in variants for dist in ("positive", "signed") if (rid, dist) not in done]
+    if not todo:
+        return
+    exe = os.path.join(WORK, "dot-bench")
+    ref = os.path.join(LLAMA, "build-ref", "bin")
+    runlib.run(["g++", "-O2", "-std=c++17", "-I", os.path.join(LLAMA, "include"), "-I", os.path.join(LLAMA, "ggml", "include"),
+                os.path.join(REPO, "experiments", "dot-product-scaling", "dot-bench.cpp"), "-o", exe, "-L", ref,
+                "-lllama", "-lggml", "-lggml-base"], check=True)
+    for rid, lib, dist in todo:
+        env = {k: v for k, v in os.environ.items() if k not in ENV_KEYS}
+        env.update(LD_LIBRARY_PATH=lib, GGML_LNS_BACKEND="cuda16")
+        p = runlib.run([exe, "synth", "--device", "LNSCUDA16", "--dist", dist, "--kmax", "65536", "--outputs", "1024"], env=env)
+        rows = [json.loads(line) for line in p.stdout.splitlines() if line.startswith("{")]
+        if p.returncode != 0 or [r["K"] for r in rows] != [16 << i for i in range(13)]:
+            sys.stderr.write(p.stderr[-3000:])
+            raise SystemExit(f"dot-bench failed for {rid} {dist}")
+        runlib.append_jsonl_many(path, [dict(r, id=rid) for r in rows])
+    print(f"  sums of 16 to 65536 terms measured on the backend for {len(todo)} cases", flush=True)
 
 
 def length_rule(path):
@@ -288,24 +322,33 @@ def wikitext():
 
 def wiki_configs():
     for f in [7] + WIDE:
-        yield f"rounded/F{f}", lib_dir("rounded", f)
+        yield f"rounded/F{f}", lib_dir("rounded", f), {}
+    for f in NEAREST:
+        yield f"nearest/F{f}", nearest_dir(f), {}
+    for op in REDUCTIONS:
+        yield f"rounded/F7-{op.lower()}-F23", lib_dir("rounded", 7), {"LNS16_SUM_POLICY": f"{op}=sum32"}
     for f in (7, 13):
-        yield f"truncated/F{f}", lib_dir("truncated", f)
+        yield f"truncated/F{f}", lib_dir("truncated", f), {}
     for name in FLOATS:
         if name != "f32":
-            yield name, float_dir(name)
+            yield name, float_dir(name), {}
 
 
-def run_windows(lib, model, first, mode, logits):
+def run_windows(lib, model, first, mode, logits, extra=None):
     env = {k: v for k, v in os.environ.items() if k not in ENV_KEYS}
-    env.update(LD_LIBRARY_PATH=lib, GGML_LNS_BACKEND="cuda16")
+    env.update(extra or {}, LD_LIBRARY_PATH=lib, GGML_LNS_BACKEND="cuda16")
     out = os.path.join(WORK, "windows.part")
     p = runlib.run([os.path.join(WORK, "window-probe"), model, wikitext(), out, str(WINDOW), str(WINDOWS), str(first), str(BLOCK),
                     mode, logits], env=env, stdout=False)
     if p.returncode != 0:
         sys.stderr.write(p.stderr[-3000:])
         raise SystemExit("the window probe failed")
-    return runlib.load_jsonl(out)
+    if extra and "LNS16_SUM_POLICY with 1 rules" not in p.stderr:
+        raise SystemExit("LNS16_SUM_POLICY was not acknowledged by the backend")
+    rows = runlib.load_jsonl(out)
+    if any(r["kl"] > 10 for r in rows):
+        raise SystemExit("KL above 10 nats: the arithmetic of this configuration is broken")
+    return rows
 
 
 def run_wikitext(model, path):
@@ -318,8 +361,8 @@ def run_wikitext(model, path):
             continue
         t0 = time.time()
         run_windows(float_dir("f32"), model, first, "--save", logits)
-        for rid, lib in todo:
-            rows = run_windows(lib, model, first, "--ref", logits)
+        for rid, lib, extra in todo:
+            rows = run_windows(lib, model, first, "--ref", logits, extra)
             if [r["window"] for r in rows] != list(block):
                 raise SystemExit(f"{rid}: windows {first}..{first + BLOCK - 1} are incomplete")
             runlib.append_jsonl_many(path, [dict(r, id=rid) for r in rows if (rid, r["window"]) not in done])
@@ -353,6 +396,7 @@ def main():
     check_adders(os.path.join(results, "adders.jsonl"))
     build_probes()
     length_rule(os.path.join(results, "length-rule.jsonl"))
+    measured_sums(os.path.join(results, "sums.jsonl"))
     check_stock(args.model[0])
     for model in args.model:
         name = os.path.basename(model)[:-len(".gguf")]

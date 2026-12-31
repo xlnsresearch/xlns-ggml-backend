@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" width="760" height="296" role="img">
+<title>Mat-mul and RMS norm both need the wide sum, softmax does not</title><desc>WikiText-2. Only the named sum gets 32 bits, the others keep 16. KL with 95% intervals.</desc>
+<style>svg{--surface:#ffffff;--ink:#191919;--ink2:#4d4d4d;--grid:#e6e6e6;--axis:#b8b8b8;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8a8a8a;--o1:#84b9f3;--o2:#519ced;--o3:#2370cd;--o4:#1757ac;--o5:#0e3d7e}@media (prefers-color-scheme: dark){svg{--surface:#191919;--ink:#efefef;--ink2:#b4b4b4;--grid:#333333;--axis:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8f8f8f;--o1:#9dc8f7;--o2:#6aabf1;--o3:#338ced;--o4:#2370cd;--o5:#1757ac}}text{font-family:"Liberation Sans", Arial, Helvetica, sans-serif;font-size:12px;fill:var(--ink2)}.t{font-size:15px;font-weight:700;fill:var(--ink)}.p{font-size:12.5px;font-weight:700;fill:var(--ink)}.v{fill:var(--ink)}</style>
+<rect width="760" height="296" fill="var(--surface)"/>
+<text class="t" x="16" y="26">Mat-mul and RMS norm both need the wide sum, softmax does not</text>
+<text x="16" y="48">WikiText-2. Only the named sum gets 32 bits, the others keep 16. KL with 95% intervals.</text>
+<g transform="translate(0,66)">
+<text class="p" x="104" y="16">SmolLM2-135M</text>
+<line x1="112.0" y1="34" x2="112.0" y2="184" stroke="var(--grid)"/>
+<line x1="112.0" y1="184" x2="112.0" y2="188" stroke="var(--axis)"/>
+<text x="112.0" y="201" text-anchor="middle">0</text>
+<line x1="164.5" y1="34" x2="164.5" y2="184" stroke="var(--grid)"/>
+<line x1="164.5" y1="184" x2="164.5" y2="188" stroke="var(--axis)"/>
+<text x="164.5" y="201" text-anchor="middle">0.05</text>
+<line x1="217.0" y1="34" x2="217.0" y2="184" stroke="var(--grid)"/>
+<line x1="217.0" y1="184" x2="217.0" y2="188" stroke="var(--axis)"/>
+<text x="217.0" y="201" text-anchor="middle">0.1</text>
+<line x1="269.5" y1="34" x2="269.5" y2="184" stroke="var(--grid)"/>
+<line x1="269.5" y1="184" x2="269.5" y2="188" stroke="var(--axis)"/>
+<text x="269.5" y="201" text-anchor="middle">0.15</text>
+<line x1="322.0" y1="34" x2="322.0" y2="184" stroke="var(--grid)"/>
+<line x1="322.0" y1="184" x2="322.0" y2="188" stroke="var(--axis)"/>
+<text x="322.0" y="201" text-anchor="middle">0.2</text>
+<line x1="112.0" y1="34" x2="112.0" y2="184" stroke="var(--axis)"/>
+<path d="M112.0,41.0H275.5q4.0,0 4.0,4.0V53.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,71.0H173.0q4.0,0 4.0,4.0V83.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,101.0H291.9q4.0,0 4.0,4.0V113.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,131.0H189.1q4.0,0 4.0,4.0V143.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,161.0H112.0q1.1,0 1.1,1.1V175.9q0,1.1 -1.1,1.1H112.0z" fill="var(--blue)"/>
+<path d="M275.2,49.0H283.7M275.2,46.0v6M283.7,46.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="290.7" y="53.0">0.159</text>
+<text x="96" y="53.0" text-anchor="end">all 16-bit</text>
+<path d="M174.3,79.0H179.4M174.3,76.0v6M179.4,76.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="186.4" y="83.0">0.062</text>
+<text x="96" y="83.0" text-anchor="end">mat-mul at 32</text>
+<path d="M290.9,109.0H301.2M290.9,106.0v6M301.2,106.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="308.2" y="113.0">0.175</text>
+<text x="96" y="113.0" text-anchor="end">softmax at 32</text>
+<path d="M189.8,139.0H196.4M189.8,136.0v6M196.4,136.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="203.4" y="143.0">0.077</text>
+<text x="96" y="143.0" text-anchor="end">RMS norm at 32</text>
+<path d="M113.1,169.0H113.1M113.1,166.0v6M113.1,166.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="120.1" y="173.0">0.001</text>
+<text x="96" y="173.0" text-anchor="end">all at 32</text>
+<text x="234.0" y="220" text-anchor="middle">KL from F32 (nats)</text>
+</g>
+<g transform="translate(380,66)">
+<text class="p" x="104" y="16">Qwen2.5-0.5B</text>
+<line x1="112.0" y1="34" x2="112.0" y2="184" stroke="var(--grid)"/>
+<line x1="112.0" y1="184" x2="112.0" y2="188" stroke="var(--axis)"/>
+<text x="112.0" y="201" text-anchor="middle">0</text>
+<line x1="168.4" y1="34" x2="168.4" y2="184" stroke="var(--grid)"/>
+<line x1="168.4" y1="184" x2="168.4" y2="188" stroke="var(--axis)"/>
+<text x="168.4" y="201" text-anchor="middle">0.1</text>
+<line x1="224.8" y1="34" x2="224.8" y2="184" stroke="var(--grid)"/>
+<line x1="224.8" y1="184" x2="224.8" y2="188" stroke="var(--axis)"/>
+<text x="224.8" y="201" text-anchor="middle">0.2</text>
+<line x1="281.2" y1="34" x2="281.2" y2="184" stroke="var(--grid)"/>
+<line x1="281.2" y1="184" x2="281.2" y2="188" stroke="var(--axis)"/>
+<text x="281.2" y="201" text-anchor="middle">0.3</text>
+<line x1="337.6" y1="34" x2="337.6" y2="184" stroke="var(--grid)"/>
+<line x1="337.6" y1="184" x2="337.6" y2="188" stroke="var(--axis)"/>
+<text x="337.6" y="201" text-anchor="middle">0.4</text>
+<line x1="112.0" y1="34" x2="112.0" y2="184" stroke="var(--axis)"/>
+<path d="M112.0,41.0H283.2q4.0,0 4.0,4.0V53.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,71.0H167.3q4.0,0 4.0,4.0V83.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,101.0H289.5q4.0,0 4.0,4.0V113.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,131.0H193.5q4.0,0 4.0,4.0V143.0q0,4.0 -4.0,4.0H112.0z" fill="var(--blue)"/>
+<path d="M112.0,161.0H112.0q2.9,0 2.9,2.9V174.1q0,2.9 -2.9,2.9H112.0z" fill="var(--blue)"/>
+<path d="M280.3,49.0H294.8M280.3,46.0v6M294.8,46.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="301.8" y="53.0">0.311</text>
+<text x="96" y="53.0" text-anchor="end">all 16-bit</text>
+<path d="M168.3,79.0H174.2M168.3,76.0v6M174.2,76.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="181.2" y="83.0">0.105</text>
+<text x="96" y="83.0" text-anchor="end">mat-mul at 32</text>
+<path d="M286.0,109.0H301.2M286.0,106.0v6M301.2,106.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="308.2" y="113.0">0.322</text>
+<text x="96" y="113.0" text-anchor="end">softmax at 32</text>
+<path d="M194.0,139.0H201.3M194.0,136.0v6M201.3,136.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="208.3" y="143.0">0.152</text>
+<text x="96" y="143.0" text-anchor="end">RMS norm at 32</text>
+<path d="M114.6,169.0H115.4M114.6,166.0v6M115.4,166.0v6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<text class="v" x="122.4" y="173.0">0.005</text>
+<text x="96" y="173.0" text-anchor="end">all at 32</text>
+<text x="234.0" y="220" text-anchor="middle">KL from F32 (nats)</text>
+</g>
+</svg>
