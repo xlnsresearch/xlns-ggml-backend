@@ -6,6 +6,8 @@ lock_experiment accumulator-width
 
 setup_build
 ensure_models
+export WIKITEXT_ZIP="${WIKITEXT_ZIP:-$MODELS_DIR/wikitext-2-raw-v1.zip}"
+download "https://huggingface.co/datasets/ggml-org/ci/resolve/main/wikitext-2-raw-v1.zip" "$WIKITEXT_ZIP"
 
 lib_run python3 "$HERE/run.py" -m "$MODEL_SMOLLM" -m "$MODEL_QWEN" "$@"
 

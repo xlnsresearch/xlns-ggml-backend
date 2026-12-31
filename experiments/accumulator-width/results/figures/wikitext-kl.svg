@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img">
+<title>Error against accumulator width, WikiText-2</title><desc>KL from F32; conversion rounded to nearest</desc>
+<style>svg{--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;--s6:#6250d6;--s7:#e34948}@media (prefers-color-scheme: dark){svg{--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#0ca30c;--s6:#9085e9;--s7:#e66767}}text{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;fill:var(--ink2);font-size:12px}.title{fill:var(--ink);font-size:15px;font-weight:600}.sub{fill:var(--ink2);font-size:12px}.tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.lab{fill:var(--ink2);font-size:12px}.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:var(--axis);stroke-width:1}.ref{stroke:var(--muted);stroke-width:1}.l0{stroke:var(--s0);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f0{fill:var(--s0)}.l1{stroke:var(--s1);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f1{fill:var(--s1)}.l2{stroke:var(--s2);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f2{fill:var(--s2)}.l3{stroke:var(--s3);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f3{fill:var(--s3)}.l4{stroke:var(--s4);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f4{fill:var(--s4)}.l5{stroke:var(--s5);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f5{fill:var(--s5)}.l6{stroke:var(--s6);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f6{fill:var(--s6)}.l7{stroke:var(--s7);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.f7{fill:var(--s7)}</style>
+<rect width="760" height="440" rx="8" style="fill:var(--surface)"/>
+<text class="title" x="76" y="28">Error against accumulator width, WikiText-2</text>
+<text class="sub" x="76" y="48">KL from F32; conversion rounded to nearest</text>
+<line class="l0" x1="76" y1="68" x2="94" y2="68"/>
+<circle class="f0" cx="85" cy="68" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<text class="lab" x="100" y="72">SmolLM2-135M LNS</text>
+<line class="l1" x1="237" y1="68" x2="255" y2="68"/>
+<circle class="f1" cx="246" cy="68" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<text class="lab" x="261" y="72">SmolLM2-135M bfloat16</text>
+<line class="l3" x1="433" y1="68" x2="451" y2="68"/>
+<circle class="f3" cx="442" cy="68" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<text class="lab" x="457" y="72">Qwen2.5-0.5B LNS</text>
+<line class="l4" x1="594" y1="68" x2="612" y2="68"/>
+<circle class="f4" cx="603" cy="68" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<text class="lab" x="618" y="72">Qwen2.5-0.5B bfloat16</text>
+<line class="grid" x1="76" y1="384.0" x2="736" y2="384.0"/>
+<text class="tick" x="68" y="388.0" text-anchor="end">1e-3</text>
+<line class="grid" x1="76" y1="286.7" x2="736" y2="286.7"/>
+<text class="tick" x="68" y="290.7" text-anchor="end">0.01</text>
+<line class="grid" x1="76" y1="189.3" x2="736" y2="189.3"/>
+<text class="tick" x="68" y="193.3" text-anchor="end">0.1</text>
+<line class="grid" x1="76" y1="92.0" x2="736" y2="92.0"/>
+<text class="tick" x="68" y="96.0" text-anchor="end">1</text>
+<line class="axis" x1="84.0" y1="384" x2="84.0" y2="388"/>
+<text class="tick" x="84.0" y="402" text-anchor="middle">7</text>
+<line class="axis" x1="164.5" y1="384" x2="164.5" y2="388"/>
+<text class="tick" x="164.5" y="402" text-anchor="middle">9</text>
+<line class="axis" x1="245.0" y1="384" x2="245.0" y2="388"/>
+<text class="tick" x="245.0" y="402" text-anchor="middle">11</text>
+<line class="axis" x1="325.5" y1="384" x2="325.5" y2="388"/>
+<text class="tick" x="325.5" y="402" text-anchor="middle">13</text>
+<line class="axis" x1="406.0" y1="384" x2="406.0" y2="388"/>
+<text class="tick" x="406.0" y="402" text-anchor="middle">15</text>
+<line class="axis" x1="728.0" y1="384" x2="728.0" y2="388"/>
+<text class="tick" x="728.0" y="402" text-anchor="middle">23</text>
+<line class="axis" x1="76" y1="384" x2="736" y2="384"/>
+<text class="lab" x="406.0" y="428" text-anchor="middle">accumulator fraction bits F</text>
+<text class="lab" transform="translate(16,238.0) rotate(-90)" text-anchor="middle">KL (nats)</text>
+<polyline class="l0" points="84.0,169.6 164.5,275.4 245.0,359.7 325.5,380.1 406.0,382.5 728.0,382.4"/>
+<circle class="f0" cx="84.0" cy="169.6" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f0" cx="164.5" cy="275.4" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f0" cx="245.0" cy="359.7" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f0" cx="325.5" cy="380.1" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f0" cx="406.0" cy="382.5" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f0" cx="728.0" cy="382.4" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<polyline class="l1" points="84.0,165.4 245.0,360.2 325.5,372.5 728.0,373.3"/>
+<circle class="f1" cx="84.0" cy="165.4" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f1" cx="245.0" cy="360.2" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f1" cx="325.5" cy="372.5" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f1" cx="728.0" cy="373.3" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<polyline class="l3" points="84.0,141.4 164.5,218.2 245.0,298.7 325.5,315.1 406.0,316.7 728.0,314.1"/>
+<circle class="f3" cx="84.0" cy="141.4" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f3" cx="164.5" cy="218.2" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f3" cx="245.0" cy="298.7" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f3" cx="325.5" cy="315.1" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f3" cx="406.0" cy="316.7" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f3" cx="728.0" cy="314.1" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<polyline class="l4" points="84.0,140.7 245.0,326.9 325.5,336.4 728.0,335.4"/>
+<circle class="f4" cx="84.0" cy="140.7" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f4" cx="245.0" cy="326.9" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f4" cx="325.5" cy="336.4" r="4" style="stroke:var(--surface);stroke-width:2"/>
+<circle class="f4" cx="728.0" cy="335.4" r="4" style="stroke:var(--surface);stroke-width:2"/>
+</svg>
